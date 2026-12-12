@@ -1,0 +1,332 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries Math 3}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\question
+This question is about pairs of functions $f$ and $g$ that satisfy
+\[f(x)-g(x)=2\sin x,\qquad f(x)g(x)=\cos^2 x\]
+for all real numbers $x$.
+
+\underline{Across all solutions for $f(x)$}, what is the minimum value that $f(x)$ attains for any $x$?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$1-\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-1-\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$-1$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$-2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$-3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$-4$
+\end{multicols}
+
+多种可能。M1.\quad $1=1^2=(-1)^2$
+\[\cos^2x=1-\sin^2 x=(1+\sin x)(1-\sin x)=(-1+\sin x)(-1-\sin x)\]
+\[f=-1+\sin x\]
+M2.\quad $g=f-2\sin x,\quad f(f-2\sin x)=\cos^2 x$
+\[f^2-2\sin x\,f-\cos^2 x=0,\qquad (f+g)^2=(f-g)^2+4fg=4\]
+\[f+g=\pm2\qquad\begin{cases}f+g=2\\f-g=\end{cases}\Downarrow\qquad\begin{cases}-2\\\phantom{a}\end{cases}\Downarrow\]
+% Source p. 2
+\topic{Symmetry}
+$\sin,\cos$ 轴对称
+\begin{center}\begin{tikzpicture}[x=.8cm]
+\draw[domain=-1:13,samples=120]plot(\x,{cos(\x r)});
+\foreach \x in {0,3.142,6.283,9.425,12.566}\draw[ink,dashed](\x,-1.4)--(\x,1.4);
+\end{tikzpicture}\end{center}
+$\sin/\cos$ 最大/最小时 $\iff\sin/\cos=\pm1$.
+
+Function $f$, $f(x)=f(2a-x)$ for all $x\to$ symmetric in $x=a$.
+% Source p. 3
+\question
+What is the smallest positive value of $a$ for which the line $x=a$ is a line of symmetry of the graph of $y=\sin(2x-\frac{4\pi}3)$?
+\begin{multicols}{5}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\frac{\pi}{12}$
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}$\frac{5\pi}{12}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\frac{7\pi}{12}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac{11\pi}{12}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\frac{19\pi}{12}$
+\end{multicols}
+
+\[y=\pm1,\qquad 2x-\frac{4\pi}3=\frac12\pi+k\pi\]
+% Source p. 4
+\topic{Seq \& Series}
+\[1.\quad\sum_{n=1}^5 n=1+2+\cdots+5=15\]
+\[\sum_{k=1}^n k=\frac{n(n+1)}2,\qquad\sum_{k=1}^n k^2=\frac16n(n+1)(2n+1)\quad\text{induction}\]
+\[ \text{e.g.}\quad\sum_{k=0}^{90}\sin(10^\circ+90^\circ\cdot k)\qquad0\text{--}90,\ 91\text{ 项}\]
+以 4 为周期，88，剩 3：$\sin10^\circ+\sin100^\circ+\sin190^\circ=\boxed{\sin100^\circ}$ \yes
+\newpage
+% Source p. 5
+\topic{Binomial theorem}
+\[(a+b)^n=\binom n0a^0b^n+\binom n1a^1b^{n-1}+\cdots+\binom nna^nb^0=\sum_{k=0}^n\binom nka^kb^{n-k}\]
+0 到 $n$，有 $n+1$ 项。
+\[\binom nk=\frac{n!}{k!(n-k)!}=\frac{\overbrace{n(n-1)\cdots(n-k+1)}^{k\text{ 项}}}{k!}\qquad\text{死算}\]
+% Source p. 6
+\question
+Consider the expansion of $(a+bx)^n$.
+
+The third term, in \textbf{ascending} powers of $x$, is $105x^2$.
+
+The fourth term, in \textbf{ascending} powers of $x$, is $210x^3$.
+
+The fourth term, in \textbf{descending} powers of $x$, is $210x^3$.
+
+Find the value of $\left(\frac ab\right)^2$.
+\begin{multicols}{5}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\frac14$
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}$\frac49$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\frac{25}{36}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac56$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$1$
+\end{multicols}
+
+Same, 7 terms, $n=6$. Find $a,b$.
+\[\binom63(bx)^3a^3=210x^3,\quad\binom62(bx)^2a^4=105x^2,\quad a^4b^2=\_\_,\quad a^3b^3=\_\_\]
+Series 级数 $\sum_{k=1}^n a_k$\qquad Progression / Sequence 数列 $a_1,a_2,a_3,\ldots$
+% Source p. 7–8
+\topic{Arithmetic}
+$a_1$, $d$ common difference
+\[a_n=a_1+(n-1)d,\quad S_n=\frac n2(a_1+a_n)=\frac n2(2a_1+(n-1)d)\]
+\[2a_n=a_{n-1}+a_{n+1}\Rightarrow a_n-a_{n-1}=a_{n+1}-a_n\]
+\topic{Geometric}
+$a_1=a$, $r$ common ratio
+\[a_n=a_1r^{n-1},\quad S_n=\frac{a_1(1-r^n)}{1-r},\quad r^n\to0\]
+\[\text{Sum to infinity}\quad S_\infty=\sum_{k=1}^\infty a_k=\frac a{1-r},\quad |r|<1\]
+\[a_n^2=a_{n-1}a_{n+1}\Rightarrow\frac{a_n}{a_{n-1}}=\frac{a_{n+1}}{a_n}\]
+\newpage
+\question
+The 1st, 2nd and 3rd terms of a geometric progression are also the 1st, 4th and 6th terms, respectively, of an arithmetic progression.
+
+The sum to infinity of the geometric progression is 12.
+
+Find the 1st term of the geometric progression.
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$3$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$6$
+\end{multicols}
+
+\[a,b,c\quad\text{let }a,ar,ar^2,\qquad\begin{cases}ar=a+3d\\ar^2=a+5d\end{cases}\Rightarrow 5ar-3ar^2=2a\]
+\[\frac a{1-r}=12,\quad a=12(1-r),\quad3r^2-5r+2=0,\quad(r-1)(3r-2)=0,\quad r=1\ \times,\ \tfrac23\ \checkmark\]
+% Source p. 9
+\question
+The sum to infinity of a geometric progression is 6.
+
+The sum to infinity of the squares of each term in the progression is 12.
+
+Find the sum to infinity of the cubes of each term in the progression.
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$8$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$18$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$24$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac{216}7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$72$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$216$
+\end{multicols}
+
+\[(a,r)\to(a^2,r^2)\to(a^3,r^3),\quad\frac{a^3}{1-r^3},\quad1-r^3=(1-r)(1+r+r^2)\]
+\[\frac a{1-r}=6\ (1),\qquad\frac{a^2}{1-r^2}=12\ (2),\qquad\frac{a^2}{(1+r)(1-r)}\]
+\[\frac a{1+r}=2,\quad\frac{1+r}{1-r}=3,\quad r=\frac12\]
+% Source p. 10
+\[1-x^n=(1-x)(1+x+x^2+\cdots+x^{n-1})\qquad x=1\]
+\[1+x+x^2+\cdots+x^{n-1}=\frac{1\cdot(x^n-1)}{x-1}\qquad\text{geometric}\]
+% Source p. 11–12
+\topic{Geometry}
+\begin{center}\begin{tikzpicture}[scale=.8]
+\draw(0,0)--(4,0)--(5,1.5)--(1,1.5)--cycle;
+\draw[curve](0,0)--node[pos=.25,sloped]{$\Vert$}node[pos=.75,sloped]{$\Vert$}(5,1.5)(1,1.5)--node[pos=.25,sloped]{$|$}node[pos=.75,sloped]{$|$}(4,0);
+\node at(2.5,-.7){parallelogram};
+\draw(7,1)--node[sloped]{$\Vert$}(9.5,2)--node[sloped]{$\Vert$}(12,1)--node[sloped]{$\Vert$}(9.5,0)--node[sloped]{$\Vert$}cycle;
+\draw[curve](7,1)--(12,1)(9.5,0)--(9.5,2)(9.5,1.2)-|(9.7,1);
+\node at(9.5,-.7){菱 rhombus};
+\draw(0,-3)--(5,-3)--(4,-1.5)--(1,-1.5)--cycle;
+\node at(2.5,-3.6){梯 trapezium，等腰 isosceles};
+\draw(7,-2.3)--node[sloped]{$\Vert$}(8,-1.2)--node{$\circ$}(12,-2.3)--node{$\circ$}(8,-3.4)--node[sloped]{$\Vert$}cycle;
+\draw[curve](7,-2.3)--(12,-2.3)(8,-1.2)--(8,-3.4)(8,-2.1)-|(8.2,-2.3);
+\node at(9.5,-4){kite, Area $=\frac{\text{prod. of diagonals}}2$};
+\end{tikzpicture}\end{center}
+Polygon \quad 5 pent, 6 hex, 7 hept, 8 oct.\quad 内角和 $(n-2)\times180^\circ$，外角和 $360^\circ$.
+\newpage
+% Source p. 13–14
+\question
+The lengths of the sides $QR$, $RP$ and $PQ$ in triangle $PQR$ are $a$, $a+d$ and $a+2d$ respectively, where $a$ and $d$ are positive and such that $\boxed{3d>2a}$.
+
+What is the full range, in degrees, of possible values for angle $PRQ$?
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$0<\text{angle }PRQ<60$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$0<\text{angle }PRQ<120$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$60<\text{angle }PRQ<120$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$60<\text{angle }PRQ<180$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$120<\text{angle }PRQ<180$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[scale=.9]
+\draw(0,0)node[left]{$P$}--node[above left]{$a+d$}(2,1)node[above]{$R$}--node[above right]{$a$}(3.5,0)node[right]{$Q$}--node[below]{$a+2d$}cycle;
+\draw[curve,domain=0:3.14]plot({6+\x},{cos(\x r)});
+\draw(6,-.5)--(9.5,-.5)node[right]{$-\frac12$}(9.14,-1.2)--(9.14,.8)node[above]{$180^\circ$};
+\draw[very thick,red,domain=2.094:3.14]plot({6+\x},{cos(\x r)});
+\node at(7.7,-.9){$120^\circ$};
+\end{tikzpicture}\end{center}
+$PRQ>60^\circ$，$R\to180^\circ$，$a+d+a\approx a+2d$，$a\approx d$ \yes。联系边和角 $\to$ cos/sin rule.
+\[
+  \begin{aligned}
+    \cos R&=\frac{a^2+(a+d)^2-(a+2d)^2}{2a(a+d)}=\frac{a^2+a^2+2ad+d^2-a^2-4ad-4d^2}{2a(a+d)}\\
+    &=\frac{a^2-2ad-3d^2}{2a(a+d)}=\frac{(a-d)^2-4d^2}{2a(a+d)}=\frac{\cancel{(a+d)}(a-3d)}{2a\cancel{(a+d)}}\\
+    &=\frac12-\frac{3d}{2a}<\frac12-1=-\frac12\qquad(3d>2a)
+  \end{aligned}
+\]
+Cos rule \quad factorise
+\begin{center}\begin{tikzpicture}
+\draw(0,0)node[left]{$C$}--node[left]{$a$}(1,2)--node[right]{$c$}(3,0)--node[below]{$b$}cycle(1,2)--(1,0)(1,.15)-|(1.15,0);
+\node at(.5,-.25){$a\cos C$};
+\node at (7.5,1){$h^2=a^2-(a\cos C)^2=c^2-(b-a\cos C)^2$};
+\end{tikzpicture}\end{center}
+% Source p. 15–17
+\topic{Coordinate Geometry}
+Line \quad $y=ax+b$ \qquad $a$ gradient, $b$ $y$-intercept.
+
+1. $(x_1,y_1),(x_2,y_2)$ gradient between $\dfrac{y_2-y_1}{x_2-x_1}$.
+
+2. Line, gradient $=k$, pass $(x_0,y_0)$. Eq.\ $y-y_0=k(x-x_0)$.
+
+3. Line $(x_1,y_1),(x_2,y_2)$. M1. 1. gradient, 2. $y-y_1=k(x-x_1)$. M2. 联立 $y=ax+b$.
+
+4. $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$，用 $d^2=(x_1-x_2)^2+(y_1-y_2)^2$.
+\[\text{e.g.}\quad AB=2AC\Rightarrow AB^2=4AC^2,\quad ((\ )^2+(\ )^2)=4((\ )^2+(\ )^2)\]
+5. Mid pt $\left(\frac{x_1+x_2}2,\frac{y_1+y_2}2\right)$.
+\begin{center}\begin{tikzpicture}
+\draw[->](-1,0)--(3,0)node[right]{$x$};\draw(-1,-1)--(1.5,1.5)node[right]{gradient $=k$};
+\draw[curve](.55,0)arc(0:45:.55)node[right]{$\theta$};
+\node at(-2,0){6.};\node at(6,0){$\tan\theta=k$};
+\end{tikzpicture}\end{center}
+7. 垂直 gradient product $=-1$.
+
+8. $y=m_1x+c_1,\ y=m_2x+c_2$ parallel，1. $m_1=m_2$，2. 不重合 $c_1\ne c_2$.
+% Source p. 18
+\topic{Circles}
+\[(x-a)^2+(y-b)^2=r^2>0,\quad\text{centre }(a,b),\quad\text{radius }r\]
+\[x^2+y^2+Ax+By+C=0\]
+Condition to be a circle. Complete square.
+\[x^2+Ax+\frac{A^2}4+y^2+By+\frac{B^2}4=\frac{A^2+B^2}4-C^2\]
+\[\left(x+\frac A2\right)^2+\left(y+\frac B2\right)^2=\frac{A^2+B^2-4C^2}4>0\iff A^2+B^2-4C^2>0\]
+% Source p. 19
+\question
+Find the complete set of values of $p$ for which the equation
+\[x^2-2px+y^2-6y-p^2+8p+9=0\]
+describes a circle in the $xy$-plane.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$p<-\frac94$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$0<p<4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$-1<p<9$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$p<0$ or $p>4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$p<-1$ or $p>9$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}all real values of $p$
+\end{multicols}
+
+\[2p^2-8p>0,\qquad p(p-4)>0\]
+% Source p. 20
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw(0,0)circle(1.5)(0,0)node[pt]{}--(0,-.9)(-1.2,-.9)--node[pos=.25]{$\Vert$}node[pos=.75]{$\Vert$}(1.2,-.9)(0,-.75)-|(.15,-.9);
+\draw(4,0)circle(1.414)(4,0)--(5,1)(3.7,2.3)--(6.4,-.4)node[below]{tangent}(4.85,.85)--(5,.7)--(5.15,.85);
+\draw(9,0)circle(1.25)(11,0)circle(1.601)(9,0)node[pt]{}--(11,0)node[pt]{}(9.75,1)--node[pos=.25]{$=$}node[pos=.75]{$=$}(9.75,-1)(9.75,.16)-|(9.91,0);
+\end{tikzpicture}\end{center}
+% Source p. 21
+\question
+Two circles have the same radius.
+The centre of one circle is $(-2,1)$.
+The centre of the other circle is $(3,-2)$.
+The circles intersect at two distinct points.
+
+What is the equation of the straight line through the two points at which the circles intersect?
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$3x-5y=4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$3x+5y=-1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$5x-3y=-4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$5x-3y=-1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$5x-3y=1$
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}$5x-3y=4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$5x+3y=1$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[rotate=18,scale=.9]
+\draw[curve](-1,0)circle(1.6)(1,0)circle(1.6)(-1,0)--(1,0)(0,1.249)--(0,-1.249)(0,.16)-|(.16,0);
+\draw[red](-1,0)--(0,1.249)--(1,0)--(0,-1.249)--cycle;
+\node at(6,-2){rh.\quad gradient $=\frac{-1}{\text{gr.}}$，求中垂线};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 22–23
+\topic{Parabola $\to$ quadratic}
+Focus on vertex.\quad $y=a(x-h)^2+k,\ (h,k)$\qquad $x=a(y-h)^2+k,\ (k,h)$，$(a>0)\ x\ge k$.
+\begin{center}\begin{tikzpicture}[scale=.54]
+\foreach \s/\x/\lab in {1/0/{a>0},-1/4/{a<0}}{
+\draw[curve,variable=\xvar,domain=-1.3:1.3]plot({\x+\xvar},{\s*\xvar*\xvar})node[right]{$\lab$};
+\draw[curve,domain=-1:1,variable=\t]plot({\x+\s*\t*\t},{\t-3.1});}
+\draw(8,0)--(14,0)(9,-2)--(9,3);
+\draw[curve,variable=\t,domain=-1.5:1.5]plot({11+\t*\t},{1+\t});
+\node[pt,label=left:{$(3,2)$}]at(11,1){};
+\end{tikzpicture}\end{center}
+e.g. $x=(y-2)^2+3,\ (3,2)$.\qquad $x=y^2$, vertex $(0,0)\longrightarrow y=\sqrt x$，一半的 parabola.
+\begin{center}\begin{tikzpicture}[scale=.68]
+\foreach \a in {0,7}{\draw(\a-1,0)--(\a+4,0)(\a,-2)--(\a,2);\draw[curve,domain=0:2]plot({\a+\x*\x},\x);}
+\draw[curve,domain=-2:0]plot({\x*\x},\x);
+\end{tikzpicture}\end{center}
+% Source p. 24
+\question
+Find the complete set of values of $m$ in terms of $c$ such that the graphs of $y=mx+c$ and $y=\sqrt x$ have two points of intersection.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\ans{A}}$0<m<\frac1{4c}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$0<m<4c^2$ \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$m>\frac1{4c}$ \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$m<\frac1{4c}$ \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$m>4c^2$ \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$m<4c^2$ \no
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[scale=.7]
+\draw(-1,0)--(4,0)(0,-1)--(0,2.5);\draw[curve,domain=0:2]plot({\x*\x},\x)node[right]{$y=\sqrt x$};
+\draw(7,0)--(11,0)(10,-.5)--(10,2);\draw[curve,domain=-1.4:0]plot({10+\x},{\x*\x});
+\node at(14,1){$\boxed{c>0},\ c^2\ \times,\ m>0$};
+\end{tikzpicture}\end{center}
+A graph-based (exam-suitable) approach is as follows: Thinking about a sketch graph of $y=\sqrt x$, any negative value of $m$ will lead to a single point of intersection, so we must be restricted to $m>0$.
+This excludes options D and F.
+When $c\le0$, there can be at most one point of intersection.
+The only option which rejects all possible values of $m$ when $c<0$ is A, so that must be the correct option. (This option does not make sense when $c=0$, but we ignore that.)
+
+An algebraic solution is as follows.
+
+The line and the graph intersect when $mx+c=\sqrt x$, where $x\ge0$.
+If $m=0$, there is at most one solution, so we cannot have $m=0$.
+The equation rearranges to give a quadratic in $\sqrt x$, namely $mx-\sqrt x+c=0$.
+For there to be two distinct non-negative solutions, we first require the discriminant to be positive, so $1-4mc>0$, or $4mc<1$.
+We can write the roots explicitly as
+\[\note{2\text{ dist. positive roots}}\qquad\sqrt x=\frac{1\pm\sqrt{1-4mc}}{2m}\qquad\note{\sqrt x>0,\quad\Delta>0}\]
+and we require both of these to be non-negative.
+The midpoint of the two roots is $\frac1{2m}$, so if $m<0$, one or both of the roots is negative; we must therefore exclude this case.
+So we must have $m>0$ and $4mc<1$.
+If $c<0$, then $1-4mc>1$, so $\frac{1-\sqrt{1-4mc}}{2m}<0$; this therefore gives only one non-negative root.
+
+We are thus left with two possibilities: $m>0$ and $c=0$, or $m>0$ and $4mc<1$, which rearranges as $0<m<\frac1{4c}$.
+The closest offered option is A.
+\end{document}

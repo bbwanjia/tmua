@@ -1,0 +1,429 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries 逻辑 (Logic) 3}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\question
+A student answered the following question:
+
+$a$ and $b$ are non-zero real numbers.
+
+Prove that the equation $x^3+ax^2+b=0$ has three distinct real roots if
+\[27b\left(b+\frac{4a^3}{27}\right)<0\]
+Here is the student's solution:
+
+I\quad We differentiate $y=x^3+ax^2+b$ to get $\frac{dy}{dx}=3x^2+2ax=x(3x+2a)$.
+
+Solving $\frac{dy}{dx}=0$ shows that the stationary points are at $(0,b)$ and $\left(-\frac{2a}3,b+\frac{4a^3}{27}\right)$.
+
+II\quad If $27b\left(b+\frac{4a^3}{27}\right)<0$, then $b$ and $b+\frac{4a^3}{27}$ must have opposite signs, and so one of the stationary points is above the $x$-axis and one is below.
+
+\note{III}\quad If the cubic has three distinct real roots, then one of the stationary points is above the $x$-axis and one is below.
+
+IV\quad Hence if $27b\left(b+\frac{4a^3}{27}\right)<0$, then the equation has three distinct real roots.
+
+Which one of the following options best describes the student's solution?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}It is a completely correct solution.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The student has instead proved the converse of the statement in the question.
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}The solution is wrong, because the student should have stated step II after step III.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The solution is wrong, because the student should have shown the converse of the result in step II.
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}The solution is wrong, because the student should have shown the converse of the result in step III.
+
+% Source p. 2
+\topic{1. 逻辑 (logic) $+$ 数学 (mathematics)}
+\question
+$f(x)$ is a polynomial function defined for all real $x$.
+
+Which of the following is a \underline{necessary} condition for the inequality
+\[\frac{f(a)+f(b)}2\ge f\left(\frac{a+b}2\right)\]
+to be true for all real numbers $a$ and $b$ with $a<b$?
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$f(x)\ge0$ for all real $x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$f'(x)\ge0$ for all real $x$
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}$f''(x)\ge0$ for all real $x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$f(x)\le0$ for all real $x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$f'(x)\le0$ for all real $x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$f''(x)\le0$ for all real $x$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}
+\draw[curve](-2,.5)node[left]{$(a,f(a))$}..controls(-.67,-.75)and(.67,-.25)..(2,2)node[right]{$(b,f(b))$};
+\draw[dashed](-2,.5)--(2,2);\node[pt,label=above left:左边]at(0,1.25){};\node[pt,label=below:右边]at(0,-.0625){};
+\node[align=left,anchor=west] at(3.1,.3){凸函数 (convex function) 的定义\\詹森不等式 (Jensen's inequality)};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 3–4
+\question
+A student approximates the integral $\int_a^b\sin^2x\dd x$ using the trapezium rule with 4 strips.
+The resulting approximation is an \underline{overestimate}.
+
+Which of the following is/are \textbf{necessarily} true?
+
+I\quad If the student approximates $\int_{-b}^{-a}\sin^2x\dd x$ in the same way, the result will be an overestimate. \yes
+
+II\quad If the student approximates $\int_a^b\cos^2x\dd x$ in the same way, the result will be an underestimate. \yes
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}neither of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}I and II
+\end{multicols}
+
+$\sin^2x$ 是偶函数 (even function)。$a\to b,\ -b\to-a$，凹凸性 (convexity) 相同 $\Rightarrow$ I \yes。\quad $\cos^2x=1-\sin^2x$。
+\begin{center}\begin{tikzpicture}
+\draw(-1.5,0)--(8,0)(0,-.4)--(0,1.5);\draw[curve,domain=-1.5:8,samples=120]plot(\x,{sin(\x r)^2});
+\end{tikzpicture}\end{center}
+\[\sin^2x=\frac{1-\cos2x}2,\qquad\cos^2x=\frac{1+\cos2x}2\]
+\begin{center}\begin{tikzpicture}[scale=.8]
+\foreach \a/\s/\l in {0/1/{\text{凸 (convex)},\ f''\ge0,\ \text{高估 (overestimate)}},8/-1/{\text{凹 (concave)},\ f''<0,\ \text{低估 (underestimate)}}}{
+\begin{scope}[xshift=\a cm]
+\foreach \h/\y in {1.4/0,-1.4/-2}{
+\begin{scope}[yshift=\y cm]
+\draw(-2.3,0)--(2.3,0);
+\draw[domain=-1.4:1.4]plot(\x,{\h+.5*\s*\x*\x});
+\draw[curve](-.6,0)--(-.6,{\h+.18*\s})--(1,{\h+.5*\s})--(1,0);
+\end{scope}}
+\node[font=\footnotesize,fill=white,inner sep=.5pt] at(0,-1){$\l$};\end{scope}}
+\end{tikzpicture}\end{center}
+% Source p. 5
+\topic{2. 看图像 (graphs)}
+分析 \quad 1. 常见函数 (functions)。\quad 2. 与 $x,y$ 轴的交点 (intercepts)。\quad 3. 特殊点，例如 $x=1?$ $y=1?$ \quad 4. 对称性 (symmetry)。
+
+给定方程 (equation)
+\[\begin{array}{lll}x\leftrightarrow y&\text{不变}&x=y\\x\leftrightarrow-y&\text{不变}&x=-y\\x\leftrightarrow-x&&y\text{ 轴}\\y\leftrightarrow-y&&x\text{ 轴}\end{array}\]
+% Source p. 6
+$y=f(x)$ 关于某条直线 $x=a$ 对称。 \quad $f(x+a)$ 是偶函数。
+\[f(x+a)=f(-x+a),\quad\boxed{f(a+x)=f(a-x)}\ \underset{\text{将 }a+x\text{ 换成 }x}{\iff}\ f(x)=f(2a-x)\]
+\begin{center}\begin{tikzpicture}[scale=.7]
+\draw[->](-3,0)--(3,0)node[right]{$x$};\draw[dashed](0,0)node[below]{$a$}--(0,2.5);
+\draw[curve](-1.5,.6)node[left]{$f(a-x)$}arc(180:0:1.5)node[right]{$f(a+x)$};
+\draw[<->](0,.6)--node[below]{$x$}(1.5,.6);
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 7
+\question
+Which one of the following is a sketch of the graph
+\[(x+y)(x^2-xy+y^2)=1\ ?\]
+$x\leftrightarrow y$，代入 $(\pm1,0),(0,\pm1)$.
+\begin{center}\begin{tikzpicture}[scale=.46,font=\scriptsize]
+\foreach \i/\j/\s/\t/\l in {0/0/-1/-1/A,14/0/1/1/B,0/-12/1/-1/C,14/-12/-1/1/D}{
+\begin{scope}[shift={(\i,\j)}]
+\draw[gray](-5,-5.8)rectangle(7,5.5);
+\draw[->](-4.8,0)--(6.8,0);\draw[->](0,-4.4)--(0,5.2);
+\foreach \x in {-4,...,6}\draw(\x,.08)--(\x,-.08)node[below,inner sep=1pt]{$\x$};
+\foreach \y in {-4,-3,-2,-1,1,2,3,4}\draw(.08,\y)--(-.08,\y)node[left,inner sep=1pt]{$\y$};
+\node at(-4.2,-5){\textbf{\l}};
+\ifnum\i=0\ifnum\j<0\draw[red](-4.2,-5)circle(.55);\draw[dashed,red](-3,-3)--(4,4);\fi\fi
+\begin{scope}
+\clip(-4.6,-4.4)rectangle(6.4,5.2);
+\draw[thick,domain=-4.5:5.2,samples=160]plot({\t*sign((\x)^3-(\s))*abs((\x)^3-(\s))^(1/3)},\x);
+\end{scope}\end{scope}}
+\end{tikzpicture}\end{center}
+% Source p. 8
+\question
+Which of the following sketches shows the graph of $\sin(x^2+y^2)=\frac12$ where $x^2+y^2\le8\pi$?
+\begin{center}\begin{tikzpicture}[scale=.83]
+\foreach \x/\y/\l/\radii in {0/0/A/{.25,.53,.89,1.04,1.26,1.37,1.53,1.62},6/0/B/{.04,.2,.52,.67,.99,1.15,1.46,1.62},12/0/C/{.2,.4,.6,.8,1,1.2,1.4,1.62},0/-4.6/D/{.55,.64,.75,.87,1.02,1.19,1.4,1.62},6/-4.6/E/{.05,.15,.33,.59,.79,1.36,1.62}}{
+\begin{scope}[shift={(\x,\y)}]
+\draw(-1.62,0)--(1.62,0)node[right]{$x$}(0,-1.62)--(0,1.62)node[above]{$y$};
+\foreach \r in \radii{\draw(0,0)circle(\r);}
+\node at(-1.9,1.55){\l};\end{scope}}
+\draw[red](-1.9,1.55)circle(.33)(3.8,-3.4)--(4.4,-2.8)(3.8,-2.8)--(4.4,-3.4);
+\node[align=left]at(12,-4.5){$x^2+y^2=r^2$\\1.\ $2\pi\to2,\ 8\pi\to8$\\8 个圆 (circles)\\2.\ $r=\sqrt{\cdots}$，间距变小};
+\end{tikzpicture}\end{center}
+\begin{center}\begin{tikzpicture}[x=.43cm,y=.6cm]
+\draw[curve,domain=0:25.13,samples=160]plot(\x,{sin(\x r)});\draw(0,.5)node[left]{$1/2$}--(25,.5);
+\foreach \i in {0,...,3}{\draw[red]({6.283*\i+1.57},.5)ellipse(1.42 and .8);\foreach \a in {.524,2.618}\node[pt]at({6.283*\i+\a},.5){};}
+\node at(28,0){成对出现};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 9
+\question
+P, Q, R and S show the graphs of
+\[\underbrace{y=(\cos x)^{\cos x}}_1,\quad\underbrace{y=(\sin x)^{\sin x}}_2,\quad\underbrace{y=(\cos x)^{\sin x}}_3\quad\text{and}\quad\underbrace{y=(\sin x)^{\cos x}}_4\]
+for $0<x<\frac\pi2$ in some order.
+\begin{center}\begin{tikzpicture}[x=.066cm,y=2.46cm,font=\scriptsize]
+\foreach \a/\b/\l/\k/\u/\v in {0/0/P/3/cos/sin,120/0/Q/4/sin/cos,0/-1.5/R/1/cos/cos,120/-1.5/S/2/sin/sin}{
+\begin{scope}[shift={(\a,\b)}]
+\foreach \x in {0,10,...,90}\draw[gray!55](\x,0)--(\x,1.1);
+\foreach \y in {0,.1,...,1.1}\draw[gray!55](0,\y)--(90,\y);
+\draw[->](0,0)--(97,0);\draw[->](0,0)--(0,1.2);
+\foreach \x/\t in {0/0,30/{\pi/6},60/{\pi/3},90/{\pi/2}}\node[below]at(\x,0){$\t$};
+\foreach \y in {.5,1}\node[left]at(0,\y){$\y$};
+\draw[thick,domain=.1:89.9,samples=81]plot(\x,{(\u(\x))^(\v(\x))});
+\node at(-10,1.12){\l};\node[text=red]at(47,1.13){(\k)};
+\end{scope}}
+\end{tikzpicture}\end{center}
+Which row in the following table correctly identifies the graphs?
+\[\begin{array}{c|cccc}&y=(\cos x)^{\cos x}&y=(\sin x)^{\sin x}&y=(\cos x)^{\sin x}&y=(\sin x)^{\cos x}\\\hline A&P&Q&R&S\\B&P&Q&S&R\\C&Q&P&R&S\\D&Q&P&S&R\\E&R&S&P&Q\\F&R&S&Q&P\\G&S&R&P&Q\\H&S&R&Q&P\end{array}\]
+$x=0$，$1^0,\ 0^1$.\qquad $x=\frac\pi6$，1. $(\frac{\sqrt3}2)^{\sqrt3/2}>0.7$，2. $(\frac12)^{1/2}=\frac1{\sqrt2}\approx0.7$.
+% Source p. 10
+\question
+Which one of the following shows the graph of $y=\dfrac{2^x}{1+2^x}$?
+
+(Dotted lines indicate asymptotes.)\qquad $x\to\infty,\ y\to1$，$x\to-\infty,\ y\to0$.
+\begin{center}\begin{tikzpicture}[x=.65cm,y=.99cm,font=\scriptsize]
+\foreach \a/\b/\l/\s/\k in {0/0/A/1/1,8/0/B/1/2,16/0/C/1/3,0/-2.95/D/-1/1,8/-2.95/E/-1/2,16/-2.95/F/-1/3}{
+\begin{scope}[shift={(\a,\b)}]
+\draw[->](-3,0)--(3.4,0)node[right]{$x$};\draw[->](0,-.35)--(0,2.1)node[above]{$y$};
+\node[below left]at(0,0){0};\node at(-3.36,2){\l};
+\ifnum\k=1
+\draw[dashed](-3,1)--(3,1);\draw[domain=-3:3]plot(\x,{1/(1+2^(-1.85*(\s)*\x))});
+\else
+\ifnum\k=3\draw[dashed](-3,.5)--(3,.5);\fi
+\draw[domain=-3:3]plot(\x,{.5*exp(.4*\s*\x)+.5*(\k-2)});
+\fi\end{scope}}
+\draw[red](-3.36,2)ellipse(.45 and .23);
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 11
+\question
+The graphs of two functions are shown here:
+
+$y=a^x$ is shown with a solid line, where $a$ is a positive real number.
+
+$y=f(x)$ is shown with a dashed line.
+\begin{center}\begin{tikzpicture}[y=.48cm]
+\draw[->](-4,0)--(4,0)node[right]{$x$};\draw[->](0,-1)--(0,6)node[above]{$y$};\node[below left]at(0,0){0};
+\draw[domain=-4:3]plot(\x,{1.8^\x});\draw[dashed,domain=-4:1.9]plot(\x,{2.5^\x});
+\draw[ink](1.6,-1)--(1.6,6);\node at(5,4){$f(x)>a^x$};
+\end{tikzpicture}\end{center}
+Which of the following statements (1, 2, 3, 4) could be true?
+\[\begin{array}{ll}1\ \checkmark& f(x)=b^x\text{ for some }b>a\\2\ \times&f(x)=b^x\text{ for some }b<a\\3\ \checkmark&f(x)=a^{kx}\text{ for some }k>1\\4&f(x)=a^{kx}\text{ for some }k<1\end{array}\]
+% The excerpt ends at G.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$1$ only
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$2$ only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$3$ only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$4$ only
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}1 and 3 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}1 and 4 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}2 and 3 only
+\end{multicols}
+
+% Source p. 12
+\question
+The graph of the quadratic $y=px^2+qx+p$ where $p>0$, intersects the $x$-axis at \underline{two distinct points}.
+
+In which one of the following graphs does the \textbf{shaded} region show the complete set of possible values that $p$ and $q$ could take?
+\begin{center}\begin{tikzpicture}[scale=.35,font=\scriptsize]
+\foreach \a/\b/\l/\k/\c/\m in {0/0/A/2/1/0,12/0/B/2/0/0,24/0/C/4/1/0,0/-11/D/4/0/0,12/-11/E/2/1/1,24/-11/F/2/0/1,0/-22/G/4/1/1,12/-22/H/4/0/1}{
+\begin{scope}[shift={(\a,\b)}]
+\ifnum\c=1
+\fill[gray!35](0,0)--(\k,4)--(6,4)--(6,-4)--({\m*\k},-4)--cycle;
+\else
+\fill[gray!35](0,0)--(\k,4)--(0,4)--cycle;
+\ifnum\m=1\fill[gray!35](0,0)--(\k,-4)--(0,-4)--cycle;\fi\fi
+\draw[gray!55,step=1](0,-4)grid(6,4);
+\draw[dashed](0,0)--(\k,4);\ifnum\m=1\draw[dashed](0,0)--(\k,-4);\fi
+\draw[->](0,-4.3)--(0,4.7)node[above]{$q$};\draw[->](0,0)--(6.8,0)node[right]{$p$};
+\foreach \x in {0,...,6}\node[below,inner sep=.5pt]at(\x,0){$\x$};
+\foreach \y in {-4,...,4}\node[left,inner sep=.5pt]at(0,\y){$\y$};
+\node at(-2,4.5){\textbf{\l}};
+\end{scope}}
+\draw[red](22,-6.5)circle(.72);
+\begin{scope}[shift={(26,-22)}]
+\draw(-4,0)--(4,0);\draw[curve,domain=-3:3]plot(\x,{.45*((\x)^2-4)});
+\node[below left]at(-2,0){$-2p$};\node[below right]at(2,0){$2p$};
+\draw[->](-2,.4)--(-4,.4);\draw[->](2,.4)--(4,.4);
+\end{scope}
+\end{tikzpicture}\end{center}
+\[q^2-4p^2>0,\quad q>2p\text{ 或 }q<-2p,\qquad q=2p,\ y=2x\]
+\newpage
+% Source p. 13
+\topic{比大小}
+1. 算出来。\quad 2. 单调性 (monotonicity) $e^3>e^2$。\quad 3. $\pi^2\approx9.8$.
+\question
+Which one of the following numbers is smallest in value?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\log_2 7\qquad 2.8$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$(2^{-3}+2^{-2})^{-1}\qquad(\frac18+\frac14)^{-1}=\frac83$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$2^{(\pi/3)}\qquad2^{1.\ldots}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac1{4(\sqrt2-1)^3}\qquad\frac1{4\times0.4^3}>3$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$4\sin^2(\frac\pi4)=2$
+
+D: $\dfrac{(\sqrt2+1)^3}4=$
+% Source p. 14
+\question
+The functions $f_1$ to $f_5$ are defined on the real numbers by
+\[
+  \begin{aligned}
+    f_1(x)&=\cos x&m_1&=1\\
+    f_2(x)&=\sin(\cos x)&m_2&=\sin1\\
+    f_3(x)&=\cos(\sin(\cos x))&m_3&=1\\
+    f_4(x)&=\sin(\cos(\sin(\cos x)))&m_4&=\sin1\\
+    f_5(x)&=\cos(\sin(\cos(\sin(\cos x))))&m_5&:\ \cos(\sin1)
+  \end{aligned}
+\]
+where all numbers are taken to be in radians.
+
+These functions have maximum values $m_1,m_2,m_3,m_4$ and $m_5$, respectively.
+
+Which one of the following statements is true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$m_1,m_2,m_3,m_4$ and $m_5$ are all equal to 1 \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$0<m_5<m_4<m_3<m_2<m_1=1$ \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$m_1=m_3=m_5=1$ and $0<m_2=m_4<1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$m_1=m_3=m_5=1$ and $0<m_4<m_2<1$ \no
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$m_1=m_3=1$ and $0<m_2=m_4<1$ and $0<m_5<1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$m_1=m_3=1$ and $0<m_4<m_2<1$ and $0<m_5<1$ \no
+
+% Source p. 15
+\topic{3. 找规律}
+一定有规律，多写几项。考：递推关系 (recurrence)、数列 (sequences)、图形。
+\newpage
+% Source p. 16
+\question
+A spiral line is drawn as shown.
+\begin{center}\begin{tikzpicture}[scale=.55,font=\scriptsize]
+\draw[gray!50](-5,-5)grid(5,5);
+\draw[->](-5,0)--(5.5,0)node[right]{$x$};\draw[->](0,-5)--(0,5.5)node[above]{$y$};
+\foreach \i in {-5,...,-1,1,2,3,4,5}{\node[below]at(\i,0){$\i$};\node[left]at(0,\i){$\i$};}
+\draw[very thick,->](0,0)--(-2,0)--(-2,-2)--(2,-2)--(2,2)--(-4,2)--(-4,-4)--(4,-4)--(4,4)--(2,4);
+\draw[red](-2,1)ellipse(.22 and .9)(-4,3)ellipse(.22 and .9);
+\node at(10,1){正方形 (square)，左上 \no};
+\end{tikzpicture}\end{center}
+This spiral pattern continues indefinitely.
+
+Which one of the following points is \textbf{not} on the spiral line?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$(99,100)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$(99,-100)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$(-99,100)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$(-99,-100)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$(100,99)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$(100,-99)$
+\par\hangindent=2em\makebox[2em][l]{\ans{G}}$(-100,99)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}$(-100,-99)$
+\end{multicols}
+
+% Source p. 17
+\question
+The function $f$ is defined on the positive integers as follows:
+\[f(1)=5,\quad\text{and for }n\ge1:\qquad f(n+1)=\begin{cases}3f(n)+1&\text{if }f(n)\text{ is odd}\\\frac12 f(n)&\text{if }f(n)\text{ is even}\end{cases}\]
+The function $g$ is defined on the positive integers as follows:
+\[g(1)=3,\quad\text{and for }n\ge1:\qquad g(n+1)=\begin{cases}g(n)+5&\text{if }g(n)\text{ is odd}\\\frac12 g(n)&\text{if }g(n)\text{ is even}\end{cases}\]
+What is the value of $f(1000)-g(1000)$?
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-6$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$1$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$8$
+\end{multicols}
+
+\[\begin{array}{c|rrrrrrrr}n&1&2&3&4&5&6&7&8\\\hline f&5&16&8&\note4&2&1&4&2\\g&3&8&4&\note2&1&6&3&\end{array}\]
+\[(1000-3)\div3\ \cdots\ 1,\quad1000\div6\ \cdots\ 4,\quad999\div6\ \cdots\ 3,\qquad 4,\ 2\]
+\newpage
+% Source p. 18
+\question
+A sequence of functions $f_1,f_2,f_3,\ldots$ is defined by
+\[f_1(x)=|x|,\qquad f_{n+1}(x)=|f_n(x)+x|\quad\text{for }n\ge1\]
+Find the value of $\displaystyle\int_{-1}^1 f_{99}(x)\dd x$.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$0.5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$49.5$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$50$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$99$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$99.5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}$100$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw(-2,0)--(2,0)(0,-.5)--(0,3);
+\draw[curve,pattern=north east lines,pattern color=red](-1.5,0)--(-1.5,1)node[above]{$-x$}--(0,0)--(1.5,2.8)node[above]{$99x$}--(1.5,0)--cycle;
+\node[align=left] at(8,1){$x>0:\ f_1=x,\ f_{n+1}=f_n+x,\ f_n=nx$\\$x<0:\quad 0$（偶数 $n$），\quad $-x$（奇数 $n$）};
+\end{tikzpicture}\end{center}
+\[\left.99\frac{x^2}2\right|_0^1-\left.x\right|_{-1}^0=\frac{99}2+\frac12\]
+% Source p. 19
+方法：排除法 (elimination)。
+\question
+Consider the statement about Fred:
+
+$(*)$ \emph{Every day next week, Fred will do at least one maths problem.}
+
+If statement $(*)$ is not true, which of the following is certainly true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}Every day next week, Fred will do more than one maths problem.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}Some day next week, Fred will do more than one maths problem.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}On no day next week will Fred do more than one maths problem.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}Every day next week, Fred will do no maths problems.
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}Some day next week, Fred will \underline{do no} maths problems.
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}On no day next week will Fred do no maths problems.
+
+\[\forall\ \exists\quad\longrightarrow\quad\exists\ \forall\neg\]
+\newpage
+% Source p. 20
+\question
+Five logicians each make a statement, as follows:
+
+Mr P:\quad Of these five statements, an odd number are true.
+
+Ms Q:\quad Both statements made by women are true.
+
+Mr R:\quad My first name is Robert and Mr P's statement is true.
+
+Ms S:\quad Exactly one statement made by a man is true.
+
+Mr T:\quad Neither statement made by a woman is true.
+
+How many of the five statements can be simultaneously true?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}1 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}2 only
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}3 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}4 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}none or 1 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}1 or 2 only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}2 or 3 only
+\end{multicols}
+
+Q 和 T 不可能同时为真。
+\[\begin{array}{cc|c|cc|c}Q&T&S&P&R&\\\hline\times&\checkmark&\times&\checkmark&\checkmark&\text{\ans3}\\&&&\checkmark&\times&\times\\&&&\times&&\times\\\checkmark&\times&\checkmark&\checkmark&\times&\text{\ans3}\\\times&\times&\checkmark&\checkmark&\times&\cancel2\end{array}\]
+% Source p. 21
+\question
+Nine people are sitting in the squares of a 3 by 3 grid, one in each square, as shown.
+Two people are called \emph{neighbours} if they are sitting in squares that share a side. (People in diagonally adjacent squares, which only have a point in common, are not called neighbours.)
+\begin{center}\begin{tikzpicture}[scale=1.1]
+\draw(0,0)grid(3,3);
+\foreach \x in {0,1,2}\foreach \y in {0,1,2}{
+\begin{scope}[shift={(\x,\y)}]
+\fill(.42,.76)circle(.076);
+\draw[line width=1.8pt](.42,.64)--(.42,.41)--(.64,.41)--(.73,.18)(.42,.56)--(.61,.56);
+\draw[thick](.28,.68)--(.28,.18)(.28,.3)-|(.55,.18);
+\end{scope}}
+\node at(-2.3,1.5){$\begin{matrix}T&F&T\\F&T&F\\T&F&T\end{matrix}$};
+\node at(-2.3,0){\ans5};
+\node at(5.5,1.5){$\begin{matrix}F&T&F\\T\to F&F&TF\\T&F&FT\end{matrix}$};
+\node at(5.5,0){\ans3\qquad\ans3};
+\end{tikzpicture}\end{center}
+Each of the nine people in the grid is either a truth-teller who \textbf{always} tells the truth, or a liar who \textbf{always} lies.
+
+Every person in the grid says: ‘My neighbours are all liars’.
+
+Given only this information, what are the \textbf{smallest} number and the \textbf{largest} number of people who could be telling the truth?
+\[\begin{array}{c|cc}&\text{smallest}&\text{largest}\\\hline A&1&4\\B&2&4\\C&2&5\\D&3&4\\\text{\ans E}&3&5\\F&4&4\\G&4&5\\H&5&5\end{array}\]
+说真话者 (truth-teller) $\to$ 邻居全是说谎者 (liars)。\quad 说谎者 (liar) $\to$ 至少有一个邻居说真话。
+\end{document}

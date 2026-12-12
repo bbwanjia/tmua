@@ -1,0 +1,316 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries Math 1}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\topic{TMUA}
+\[P1\quad\text{math, pure}\ \longrightarrow\ 9709\ P1+P3\qquad 20\]
+\[P2\quad\text{logic}\qquad 20\]
+2024 ---
+\begin{center}\begin{tikzpicture}
+\draw[<->] (0,0) node[left]{0}--(7,0) node[right]{9.0};
+\draw[->] (4.6,-.6)node[below]{7.5}--(4.6,0);
+\draw[->] (6,-.6)node[below,align=center]{$8.0+$\\$\sim4$}--(6,0);
+\end{tikzpicture}\end{center}
+% Source p. 2
+\topic{Square root \qquad Surd 根式}
+$a,\sqrt a$\qquad $a\ge0,\ \sqrt a\ge0$.\quad $\sqrt{\phantom a}$ is a function.
+
+Simplify
+\[1.\quad\frac{2}{2-\sqrt3}=\frac{2(2+\sqrt3)}{2^2-3}=4+2\sqrt3\]
+\[2.\quad\sqrt{\underbrace{3}_{a^2+b^2}+\underbrace{2\sqrt2}_{2ab}}=\sqrt{(1+\sqrt2)^2}=|1+\sqrt2|\]
+Completing the square \qquad $(a+b)^2=a^2+b^2+2ab$.
+\[1.\quad\sqrt{3-2\sqrt2}=\sqrt{(1-\sqrt2)^2}=|1-\sqrt2|=\sqrt2-1\]
+\[\sqrt{x^2}=|x|=\begin{cases}x&x\ge0\\-x&x<0\end{cases}\]
+% Source p. 3
+\note{$|4|=\pm4$ \no\qquad $4=\pm4$\qquad $|x|\ne\pm x$}
+\[2.\quad\sqrt{3+\sqrt5}=\sqrt{\frac{6+2\sqrt5}{2}}=\sqrt{\frac{(1+\sqrt5)^2}{2}}=\frac{1+\sqrt5}{\sqrt2}\qquad\text{make 2}\]
+% Source p. 4
+\topic{Indices 指数 \quad $a^b$}
+Laws
+\[a^m\cdot a^n=a^{m+n},\qquad\frac{a^m}{a^n}=a^{m-n}\ \longrightarrow\ \frac1{a^n}=a^{-n}\]
+\[a^{-n}\cdot a^n=a^{-n+n}=a^0=1,\qquad \frac{a^n}{a^n}=a^{n-n}=(a^0=1)\]
+\[(a^m)^n=a^{mn}=(a^n)^m\ne a^{(m^n)},\qquad a^{m^n}\]
+\[a^{-n}=\frac1{a^n},\quad a^0=1,\quad a\ne0\]
+\note{$0^0$ undefined}\qquad $\frac10,\ \tan90^\circ$\qquad $\square^0=1,\ \square\ne0$
+\newpage
+% Source p. 5
+\question
+e.g. Find $x$, \quad $x^{x^2-x}=1$.
+\[\Rightarrow x^2-x=0\qquad x=0\text{ or }1\qquad \note{x=0\text{ reject},\quad x=1\ \checkmark}\]
+\[1^a=1\ \Rightarrow\ a\text{ any real}\qquad (-1)^a=\begin{cases}1&a\text{ even}\\-1&a\text{ odd}\end{cases}\]
+% Source p. 6
+\topic{Standard form \quad $a\times10^n$}
+\[1\le |a|<10,\qquad n\text{ integer}\]
+\question
+The positive real numbers $a\times10^{-3}$, $b\times10^{-2}$ and $c\times10^{-1}$ are each in standard form, and
+\[(a\times10^{-3})+(b\times10^{-2})=(c\times10^{-1}).\]
+Which of the following statements (I, II, III, IV) \underline{must} be true?
+\[\mathrm{I}\quad a>9\ {?}\qquad\mathrm{II}\quad b>9\ \checkmark\ \text{min}\ge9\qquad\mathrm{III}\quad a<c\ {?}\qquad\mathrm{IV}\quad b<c\ \times\ \text{never}\]
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}I only
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and IV only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and IV only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II, III and IV
+\end{multicols}
+
+\[a+10b=100c,\qquad 1\le a<10,\quad 1\le b<10,\quad 1\le c<10\]
+\[\begin{array}{ccc}a&b&c\\1&9.9&1\end{array}\qquad a\text{ 无所谓}\qquad b\text{ 大},\ c\text{ 小},\ 1\ldots\qquad b=\frac{100c-a}{10}>9\quad\text{min}\]
+% Source p. 7
+\topic{Quadratic}
+1. Formula \quad $ax^2+bx+c=0,\ a\ne0$
+\[x=\frac{-b\pm\sqrt{\boxed{b^2-4ac}}}{2a}\]
+2. Factorisation \yes\qquad $x^2-14x+\boxed{33}$\qquad Factors of const.\ term
+\[\begin{array}{cc}1&-3\\1&-11\end{array}\]
+3. Completing the square
+\[
+  \begin{aligned}
+    ax^2+bx+c&=a\left(x^2+\frac ba x\right)+c\\
+    &=a\left(x^2+\frac ba x+\left(\frac b{2a}\right)^2\right)+c-\frac{b^2}{4a}\quad(\div2,\ \text{square})\\
+    &=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}
+  \end{aligned}
+\]
+% Source p. 8
+\[\begin{array}{lccl}(x+1)^2=x^2+2x+1&1&2&1\\(x+2)^2&1&4&4\\(x+3)^2&1&6&9\end{array}\qquad x^2+x=\left(x+\tfrac12\right)^2-\tfrac14\]
+\newpage
+4. Vieta's \qquad $ax^2+bx+c=0$
+\[x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca\]
+\[a(x-x_1)(x-x_2)=0\qquad ax^2\underbrace{-a(x_1+x_2)}_b x+\underbrace{ax_1x_2}_c\]
+% Source p. 9
+5. $b^2-4ac$ \qquad $\Delta$, discriminant
+\[\begin{array}{c|l|l}&&\text{intersection / No. sols}\\>0&2\text{ distinct real}&2\text{ intersections / 2 sols}\\=0&\text{duplicate real}&1\text{ intersection / 1 sol}\quad\note{\text{tangent}}\\<0&\text{no real root}&\text{no intersection}\end{array}\]
+% Source p. 10
+\question
+Consider the simultaneous equations
+\[3x^2+2xy=4,\qquad x+y=a\]
+where $a$ is a real constant.
+
+Find the complete set of values of $a$ for which the equations have \underline{two distinct real solutions} for $x$.
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}There are no values of $a$.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-2<a<2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$-1<a<1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$a=0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$a<-1$ or $a>1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$a<-2$ or $a>2$
+\par\hangindent=2em\makebox[2em][l]{\ans{G}}All real values of $a$
+\end{multicols}
+
+\[\Delta>0,\quad y=a-x,\quad 3x^2+2x(a-x)=4\]
+\[3x^2+2ax-2x^2-4=0\ \Rightarrow\ x^2+2ax-4=0,\quad c=-4\]
+\[\Delta=(2a)^2-4\cdot1\cdot(-4)=\underbrace{4a^2}_{\ge0}+16>0\qquad a\text{ any real}\]
+% Source p. 11–12
+\topic{Cubic \quad $y=ax^3+bx^2+cx+d$}
+Graph, stationary pts \quad $y'=0$
+\begin{center}\begin{tikzpicture}[x=1cm,y=.6cm]
+\foreach \s/\h/\lab in {1/0/{a>0},-1/-3/{a<0}}{
+\node at (-2,\h){$\lab$};
+\begin{scope}[shift={(0,\h)},yscale=\s]
+\draw[curve](-1.3,-1.4)..controls(-.9,1.8)and(-.4,.7)..(0,0)..controls(.4,-.7)and(.9,-1.8)..(1.3,1.4);
+\draw[draw=mark](-1,.76)--(-.33,.76) (.33,-.76)--(1,-.76);
+\draw[curve] (2.7,-1.4)..controls(4,1.4)and(4,-1.4)..(5.3,1.4);
+\draw[draw=mark](3.3,0)--(4.7,0);
+\draw[curve] (6.7,-1.4)..controls(7.6,.5)and(8.4,-.5)..(9.3,1.4);
+\end{scope}}
+\foreach \x/\a/\b in {0/>/2,4/=/1,8/</0}\node at (\x,-5.2){$b^2-3ac\a 0:\quad\b$ s.p.};
+\end{tikzpicture}\end{center}
+No.\ s.p. $\longrightarrow$ $y'=0$ sols.\qquad $y'=3ax^2+2bx+c$ quadratic
+\[\Delta=(2b)^2-4(3a)c=4b^2-12ac=4(b^2-3ac)\]
+\newpage
+\topic{标准图形}
+\begin{center}\begin{tikzpicture}
+\draw[axis](-2,0)--(2,0)node[right]{$x$};\draw[axis](0,-1.5)--(0,1.5)node[above]{$y$};
+\draw[curve,domain=-1.14:1.14]plot(\x,{(\x)^3});
+\node at (5,0){$y=x^3,\quad 1$ s.p.\quad $y'=3x^2$};
+\end{tikzpicture}\end{center}
+Cubic $\longrightarrow$ graph $\longrightarrow$ s.p., roots\qquad possible 1, 2, 3 roots
+% Source p. 13
+\question
+What is the complete range of values of $k$ for which the curves with equations
+\[y=x^3-12x\qquad\text{and}\qquad y=k-(x-2)^2\]
+intersect at \underline{three} distinct points, of which exactly two have \underline{positive $x$-coordinates}?
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-4<k<0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-4<k<4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$-4<k<16$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$-16<k<0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$-16<k<4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$-16<k<16$
+\end{multicols}
+
+3 roots, 2 roots $>0$. 联立之后，2 s.p.
+\[x^3-12x=k-(x-2)^2\quad\Rightarrow\quad x^3+x^2-16x+4-k=0\]
+\[b^2-3ac=1^2-3\cdot(-16)\cdot1>0,\quad 3x^2+2x-16=0,\quad x=2\text{ or }-\tfrac83\]
+\[\text{s.p.}\quad(2,\ \ \ ),\quad(-\tfrac83,\ \ \ )\qquad \note{y\text{-intercept}>0,\qquad <0}\]
+\begin{center}\begin{tikzpicture}[scale=.72]
+\draw (-3,0)--(3,0) (0,-1.6)--(0,2);
+\draw[curve](-2.6,-1.4)..controls(-1.6,2.4)and(-.6,2.4)..(.4,0)..controls(1,-1.6)and(1.9,-1.8)..(2.6,2);
+\draw[draw=mark](-7,0)--(-5,0) (-6.6,.5) parabola bend (-6,-.4) (-5.4,.5);
+\end{tikzpicture}\end{center}
+% Source p. 14
+\question
+Find the complete set of values of the constant $c$ for which the cubic equation
+\[2x^3-3x^2-12x+c=0\]
+has three distinct real solutions.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-20<c<7$
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}$-7<c<20$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$c>7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$c>-7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$c<20$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$c<-20$
+\end{multicols}
+
+2 s.p., graph \qquad $6x^2-6x-12=0,\quad x=2$ or $-1$.
+\begin{center}\begin{tikzpicture}[scale=.8]
+\draw[draw=mark](-4,0)--(4,0);
+\draw[curve](-3,-1.2)..controls(-2,1.5)and(-1.5,1.5)..(0,0)..controls(1.4,-1.5)and(1.6,-1.5)..(3,1.5);
+\node[above] at (-1.5,.96){$(-1,\overbrace{7+c}^{>0})$};
+\node[below] at (1.5,-1.02){$(2,\underbrace{-20+c}_{<0})$};
+\end{tikzpicture}\end{center}
+\newpage
+\topic{Sim eqs}
+1. 代入 \qquad 2. 加减 \note{$\leftarrow$ 优先}
+\[\begin{cases}x+y=a\\x-y=b\end{cases}\Rightarrow\begin{cases}x=\frac{a+b}2\\y=\frac{a-b}2\end{cases}\]
+% Source p. 15
+\topic{Polynomials}
+长除 \quad long division \qquad $x^3+1\to x^3+0x^2+0x+1$
+\[P(x)\div D(x)=Q(x)\ \cdots\ R(x)\]
+\[\text{better}\qquad P(x)=D(x)\,Q(x)+R(x),\qquad\deg R<\deg D\]
+类比 \quad remainder $<$ divisor \quad $13\div3=4\ \cdots\ 1,\quad1<3$
+\topic{Factor \& Remainder thm}
+Polynomial $p(x)$
+
+F. If $p(a)=0$, then $(x-a)$ is a factor of $p$.
+
+R. $p(x)$ divided by $x-a$, remainder is $p(a)$.
+
+R $\Rightarrow$ F. \quad remainder $=0$ \quad $p(a)$.
+% Source p. 16
+\[\boxed{p(x)=d(x)\,q(x)+r(x),\qquad\deg r<\deg d}\]
+Divisor $d(x)=x-a$. \quad $\deg r<\deg d=1\Rightarrow r$ is constant.
+\[p(x)=(x-a)q(x)+r\qquad\text{let }x=a\qquad p(a)=0+r\Rightarrow r=p(a)\]
+\question
+The function $f$ is defined by $f(x)=x^3+ax^2+bx+c$.
+
+$a,b$ and $c$ take the values 1, 2 and 3 with no two of them being equal and not necessarily in this order.
+
+The remainder when $f(x)$ is divided by $(x+2)$ is $R$.
+
+The remainder when $f(x)$ is divided by $(x+3)$ is $S$.
+
+What is the \underline{largest possible} value of $R-S$?
+\begin{multicols}{5}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-26$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}5
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}7
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}17
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}29
+\end{multicols}
+
+$x-(-2)$\qquad rem.\ thm.
+\[R=f(-2)=-8+4a-2b+c,\quad S=f(-3)=-27+9a-3b+c\]
+\[R-S=19-5\overset{1}{a}+\overset{3}{b}\]
+\newpage
+% Source p. 17–18
+\topic{Polynomial of degree $n$}
+$a$, coeff.\ of highest degree of $x$.
+\begin{center}\begin{tikzpicture}[scale=.75]
+\foreach \s/\x/\lab in {1/0/{a>0},-1/6/{a<0}}{
+\begin{scope}[shift={(\x,0)},yscale=\s]
+\draw[curve](-2,1.4) parabola bend (0,-.6)(2,1.4);
+\ifnum\s=1 \draw[curve](-2,-4)..controls(-1,-1)and(1,-4)..(2,-1.6);\fi
+\end{scope}}
+\foreach \x/\lab in {0/{a>0},6/{a<0}}\node at (\x,2){$\lab$};
+\draw[curve](4,-1.6)..controls(5,-4)and(7,-1)..(8,-4);
+
+\foreach \x/\y in {0/-.55,6/.55,0/-2.5,6/-2.5}\node[cloud,draw=ink,fill=white,minimum width=1.5cm,minimum height=.75cm]at(\x,\y){};
+\node at (-4,0){even $n$};\node at (-4,-2.5){odd $n$};
+\end{tikzpicture}\end{center}
+Odd $n$ must have at least 1 real root.
+
+IVT \quad Continuous $f(x)$, $f(a)f(b)<0,\ a\ne b\Rightarrow$ at least 1 real root between $a,b$.
+\begin{center}\begin{tikzpicture}
+\foreach \x/\s in {0/1,6/-1}{
+\begin{scope}[shift={(\x,0)},yscale=\s]
+\draw(-2,0)--(2,0);\draw[curve](-1.5,.6)node[pt]{}..controls(-1,.1)and(1,-.1)..(1.5,-.6)node[pt]{};
+\draw[ink](0,0)circle(.1);
+\end{scope}}
+\end{tikzpicture}\end{center}
+1. Has at most $n$ real roots.
+
+2. Has at most $n-1$ stationary pts.
+\[p:\ \deg=n,\qquad p':\ \deg=n-1,\quad\text{at most }n-1\text{ roots}\]
+Even function \quad $f(x)=f(-x)$, sym.\ in $y$-axis.\quad e.g. $x^2$, const., $\cos$, $x^n$, $n$ even.
+
+Odd function \quad $f(x)=-f(-x)$, sym.\ in origin, $f(0)=0$.\quad $x,x^3,\sin,x^n$, $n$ odd.
+\newpage
+% Source p. 19
+\question
+The graph of the polynomial function
+\[y=ax^5+bx^4+cx^3+dx^2+ex+f,\]
+is sketched, where $a,b,c,d,e$ and $f$ are real constants with $a\ne0$.
+
+Which one of the following is \textbf{not} possible?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The graph has two local minima and two local maxima. \yes
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}The graph has one local minimum and two local maxima.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The graph has one local minimum and one local maximum.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The graph has no local minima or local maxima. \yes\quad $x^5$
+
+\begin{center}\begin{tikzpicture}[scale=.85]
+\foreach \y/\s in {0/-1,-3/1}{
+\begin{scope}[shift={(0,\y)},yscale=\s]
+\draw[curve] (0,-1)..controls(.8,1.5)and(1.4,1.5)..(2,0)..controls(2.6,-1.5)and(3.3,-1.5)..(4,1);
+\draw[curve] (6,-1.3)..controls (6.4,1.4)and(7,1.4)..(7.5,0)..controls(7.9,-1)and(8.1,-1)..(8.5,0)..controls(8.9,1)and(9.1,1)..(9.5,0)..controls(10,-1.4)and(10.6,-1.4)..(11,1.3);
+\end{scope}}
+\node at (-.5,0){C};\node at (5.5,0){A};\node at (-1,-3){$a>0$};
+\draw[curve] (12,-4)..controls(13,-2)and(13,-4)..(14,-2);
+\end{tikzpicture}\end{center}
+% Source p. 20
+\[\boxed{\text{max}=\text{min}}\ \checkmark\quad\text{拐回来}\qquad\cancel{\Rightarrow\ \#\text{ s.p. even}}\quad\times\]
+e.g. $x^5$, 1 s.p.\quad $5x^4$. \qquad 见 cubic，possible 0, 1, 2 s.p.
+\begin{center}\begin{tikzpicture}
+\draw[curve,domain=-1.05:1.05]plot(\x,{(\x)^5});
+\node[pt,label=below:{$f'=0$}] at (0,0){};
+\node at (-1,1){$x^5$};
+\node[align=left] at (3,0){s.p. \yes\\max \no\\min \no};
+\end{tikzpicture}\end{center}
+Point of inflection \qquad $f'=0,\ f''=0$ \yes\qquad $f''>0$ min,\quad $f''<0$ max
+% Source p. 21
+\question
+Find the lowest positive integer for which $x^2-52x-52$ is positive.
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$26$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$27$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$51$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$52$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$53$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$54$
+\end{multicols}
+
+\end{document}

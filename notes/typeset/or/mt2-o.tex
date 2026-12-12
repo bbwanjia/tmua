@@ -1,0 +1,300 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries Math 2}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\question
+Find the lowest positive integer for which $x^2-52x-52$ is positive.
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$26$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$27$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$51$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$52$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$53$ \yes
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$54$ \yes
+\end{multicols}
+
+\[(x^2-52x+26^2)-26^2-52=(x-26)^2-26^2-52,\quad53^2-53\cdot52-52=53\cdot1-52=1\]
+\begin{center}\begin{tikzpicture}[x=.1cm,y=.003cm]
+\draw(-10,0)--(65,0) (0,220)--(0,-400);
+\draw[curve,domain=-5:57]plot(\x,{(\x-26)^2-728});
+\draw[dashed,red](26,100)--(26,-728)node[below]{vertex $x=26$};
+\draw[->,red](0,-52)node[below left]{$(0,-52)$}to[bend right=12](52,-52)node[below right]{$x=52$};
+\end{tikzpicture}\end{center}
+\[\frac{52\pm\sqrt{52^2+4\cdot52}}2,\quad\text{root}>52,\qquad53<\sqrt{52^2+4\cdot52}<54\]
+\[53^2=(52+1)^2=52^2+2\cdot52+1<52^2+4\cdot52\]
+\[54^2=(52+2)^2=52^2+4\cdot52+4>52^2+4\cdot52\]
+% Source p. 2
+\topic{Exp \& Log}
+\begin{center}\begin{tikzpicture}[scale=.75]
+\foreach \s/\x/\lab in {1/0/{a>1},-1/7/{0<a<1}}{
+\begin{scope}[shift={(\x,0)}]
+\draw(-2,0)--(2,0)(0,-.3)--(0,3);
+\draw[curve,domain=-1.6:1.6]plot(\x,{2^(\s*\x)});
+\node[pt,label=left:1]at(0,1){};\node at(0,-.8){$\lab$};
+\begin{scope}[yshift=-3.5cm]
+\draw(-1,0)--(3,0)(0,-2)--(0,2);
+\draw[curve,domain=-1.9:1.5]plot({2^\x},{\s*\x});
+\node[pt,label=above:1]at(1,0){};
+\end{scope}\end{scope}}
+\node at(-5,1){$a^x,\ a>0$};\draw[<->](-5,.5)--node[right]{inverse function}(-5,-3);
+\node at(-5,-3.6){$\log_a x,\ a>0,\ a\ne1$};
+\end{tikzpicture}\end{center}
+% Source p. 3
+\topic{解方程 \quad 1. 换元法}
+e.g. $8^x+4=4^x+2^{x+2}$ \qquad $2^{3x}+4=2^{2x}+4\cdot2^x$
+\[\boxed{2^x=t}>0,\quad t^3+4=t^2+4t,\quad t^3-t^2-4t+4=0\]
+\[t^2(t-1)-4(t-1)=0,\quad t=1\]
+套路 \quad $\square^x=t,\quad \log_{\_}\underline{\phantom x}=t,\quad \log_a x=t,\quad\log_a\frac1x=-t,\quad t,t^2,t^3,\ldots$
+\newpage
+% Source p. 4
+\topic{Log properties}
+1. $\log_a b$ \quad 限制 $a>0,\ a\ne1,\ \boxed{b>0}$\quad e.g. 舍去增根，变量限制
+\[3x+5=0\iff3x=-5\iff x=-\tfrac53\]
+\[x=\sqrt{-2x-1}\ (1)\quad\Downarrow\quad x^2=-2x-1\ (2)\iff x^2+2x+1=0\iff x=-1\]
+$(1)\Rightarrow(2)$, $x$ satisfy (1) $\Rightarrow x$ satisfy (2).\quad $(2)\nRightarrow(1)$,\quad $(2)\iff|x|=\sqrt{-2x-1}$.
+% Source p. 5
+\[1.\quad a^{\log_a b}=b,\quad\log_a1=0\qquad 2.\quad\log_a b+\log_a c=\log_a(bc)\]
+\[3.\quad\log_a x^n=n\log_a x,\quad\log_a\frac1x=-\log_a x,\quad\log_a\sqrt x=\frac12\log_a x\]
+4. Constant $e$\qquad $\log_e a=\ln a$.
+% Source p. 6
+5. Change of base \qquad $c>0,\ c\ne1$ 任意
+\[\log_a b=\frac{\log_c b}{\log_c a}=\frac{\ln b}{\ln a}\]
+Pf. Take $\log_c$, one-one fn, bijection.
+\[a^{\log_a b}=b\iff\log_c(a^{\log_a b})=\log_c b\iff\log_a b\cdot\log_c a=\log_c b\qquad\square\]
+\begin{center}\begin{tikzpicture}[scale=.6]
+\draw(-1,0)--(3,0)(0,-2)--(0,2);\draw[curve,domain=-2:1]plot({exp(\x)},\x);
+\node at(8,0){不同底的 log $\to$ change of base};
+\end{tikzpicture}\end{center}
+% Source p. 7
+\question
+Find the positive difference between the two real values of $x$ for which
+\[(\log_2 x)^4+12\left(\log_2\left(\frac1x\right)\right)^2-2^6=0\]
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$16$
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}$\frac{15}4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac{17}4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\frac{255}{16}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\frac{257}{16}$
+\end{multicols}
+
+\[\log_2x=t,\quad t^4+12(-t)^2-64=0,\quad(t^2+16)(t^2-4)=0,\quad t=\pm2\]
+\[x=2^2\text{ or }2^{-2}\]
+\newpage
+% Source p. 8
+\question
+20\quad Find the \underline{length of the curve} with equation
+\[2\log_{10}\underbrace{(x-y)}_{>0}=\log_{10}\underbrace{(2-2x)}_{>0}+\log_{10}\underbrace{(y+5)}_{>0}\]
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$10$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$15$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$3\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$9\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\cancel{12\pi}$
+\end{multicols}
+
+Line, seg, circle.\quad $(x-y)^2=(2-2x)(y+5)$
+\[x^2-\cancel{2xy}+y^2=2y-\cancel{2xy}-10x+10,\quad x^2+y^2+10x-2y=10\]
+\[(x+5)^2+(y-1)^2=36,\quad r=6,\quad 2\pi r=12\pi,\quad\tfrac14\cdot2\pi r\]
+\begin{center}\begin{tikzpicture}[scale=.35]
+\draw(-12,0)--(4,0)(0,-6)--(0,8);\draw[curve](-5,1)circle(6);
+\fill[pattern=north east lines,pattern color=red](-5,-5)--(1,1)--(1,-5)--cycle;
+\draw[red](-6,-6)--(3,3)node[right]{$x=y$} (-5,-5)node[left]{$(-5,-5)$}--(-5,1)node[above]{$(-5,1)$}--(1,1)node[right]{$(1,1)$} (1,3)--(1,-6) (-6,-5)--(2,-5) (-4.5,1)--(-4.5,.5)--(-5,.5);
+\node[align=left]at(-17,1){$x>y$\\$x-y>0$\\$x<1$\\$y>-5$};
+\end{tikzpicture}\end{center}
+% Source p. 9
+\topic{Trig}
+\begin{center}\begin{tikzpicture}
+\draw(0,0)node[left]{$A$}--node[above]{$c$}(3,1.6)node[above]{$B$}--node[right]{$a$}(3.5,0)node[right]{$C$}--node[below]{$b$}cycle;
+\end{tikzpicture}\end{center}
+Sine rule \quad $\dfrac a{\sin A}=\dfrac b{\sin B}=\dfrac c{\sin C}$.
+
+Cosine rule \quad $c^2=a^2+b^2-2ab\cos C,\quad \cos C=\dfrac{a^2+b^2-c^2}{2ab}$ \yes
+% Source p. 10
+\topic{全等 \quad Congruent triangles}
+判定条件 \quad 能判定全等 $\iff$ 唯一确定
+\begin{center}\begin{tikzpicture}
+\node at (0,0){SSS};\draw(1,-.5)--(2,.6)--(2.5,-.25)--cycle;
+\node at(5,0){SAS $\angle$};\node at(8,0){$\left.\begin{array}{l}\text{AAS}\\\text{ASA}\end{array}\right\}180^\circ$ 三角};
+\node at(10,0){HL};\draw(11,-.6)--node[left]{$l$}(11,1)--node[right]{$h$}(12.2,-.6)--node[below]{$\sqrt{h^2-l^2}$}cycle (11,-.42)-|(11.18,-.6);
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 11–12
+\topic{Ambiguous case / 2 possible (non-congruent) triangles}
+SSA \qquad 知道 sides $b,a$, angle $\angle A$.
+
+1. $\angle A>90^\circ$ \quad $a<b$ 不成立，$a>b$ 确定。
+
+2. $\angle A=90^\circ$ \quad $a>b$ HL 确定，$a<b$ 不成立。
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw (4,0)--(0,0)node[below]{$A$}--node[left]{$b$}(-.7,2)node[above]{$C$};
+\draw[curve](-.7,2)--(1.536,0) (-.7,2)++(-75:3)arc(-75:10:3);
+\draw[dashed](-.7,2)--node[above]{$a$}(2.3,2);
+\draw(7,0)node[below]{$A$}--node[left]{$b$}(7,2)node[above]{$C$}--node[above]{$a$}(9,0)--cycle (7,.2)-|(7.2,0);
+\end{tikzpicture}\end{center}
+3. $\angle A<90^\circ$ \quad $BC=a$ known，$h=b\sin A$.
+
+$a<h$ 无交点，不成立。\qquad $a=h$ 唯一确定。
+
+$\boxed{h<a<b}$ \quad 2 possible $AB_1C$, $AB_2C$，$B_1,B_2$ 关于垂足对称。\qquad $a\ge b$ 确定。
+\begin{center}\begin{tikzpicture}[scale=.8]
+\foreach \x/\r in {0/.9,5/1.5,10/1.803}{
+\begin{scope}[xshift=\x cm]
+\draw(-2,0)node[left]{$A$}--node[left]{$b$}(0,1.5)node[above]{$C$} (-2,0)--(2,0);
+\draw[dashed](0,1.5)--node[right]{$h$}(0,0);
+\draw[curve](0,1.5)++(195:\r)arc(195:345:\r);
+\end{scope}}
+\draw(9,0)node[below]{$B_1$}--node[left]{$a$}(10,1.5)--node[right]{$a$}(11,0)node[below]{$B_2$};
+\end{tikzpicture}\end{center}
+% Source p. 13
+\[\cos A=\frac{b^2+c^2-a^2}{2bc},\qquad c^2-2b\cos A\,c+b^2-a^2=0\]
+\[\Delta=(2b\cos A)^2-4(b^2-a^2)=4b^2\cos^2 A-4b^2+4a^2=-4b^2\sin^2 A+4a^2\]
+\begin{center}\begin{tikzpicture}[scale=.55]
+\draw(-.5,0)--(3,0)(0,-1)--(0,1.5);\draw[curve](0,1)parabola bend(1.3,-.6)(2.6,1);
+\node at(9,0){$b\sin A=h,\quad\Delta=4(a^2-h^2)$};
+\end{tikzpicture}\end{center}
+$a>h,\ \Delta>0$ 有 2 个解。\qquad $a<b$ 保证两解 $c_1,c_2>0$。
+\newpage
+% Source p. 14
+\question
+
+\begin{center}\begin{tikzpicture}
+\draw(0,0)--node[left]{$x-1$}(.7,2)--node[above,sloped]{$-x^2+6x-5$}(4.164,0)--cycle;
+\draw[red](.7,2)--(.7,0) (.7,.15)-|(.85,0);
+\node at(3.14,.225){$30^\circ$};\node at(7,1){$\frac12(-x^2+6x-5)$};
+\end{tikzpicture}\end{center}
+Find the complete set of values of $x$ for which there are \underline{two non-congruent triangles} with the side lengths and angle as shown in the diagram.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$1<x<3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$1<x<4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$1<x<5$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$3<x<4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$3<x<5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$4<x<5$
+\end{multicols}
+
+Ineq.
+\[1.\quad x-1>\tfrac12(-x^2+6x-5)\qquad 2.\quad x-1<-x^2+6x-5\]
+\[1.\quad2x-2>-x^2+6x-5\Rightarrow x^2-4x+3>0\Rightarrow x<1\text{ or }x>3\]
+\begin{center}\begin{tikzpicture}
+\draw[->](0,0)--(4,0);\draw[curve](0,.3)-|(1,0) (4,.3)-|(3,0);
+\foreach \x in {1,3}\draw[fill=white](\x,0)circle(.06);
+\end{tikzpicture}\end{center}
+\[\text{and}\qquad2.\quad x^2-5x+4<0\Rightarrow 1<x<4\]
+% Source p. 15
+\topic{Areas of triangle}
+\begin{center}\begin{tikzpicture}
+\draw(0,0)node[left]{$C$}--node[above]{$a$}(3,1.5)--(3,0)--node[below]{$b$}cycle (3,0)--node[right=10pt]{$b\sin C$}(2.4,1.2);
+\draw(2.22,1.11)--(2.31,.93)--(2.49,1.02);
+\node at(-4,0){$A=\frac12 ah=\frac12 ab\sin C$};
+\end{tikzpicture}\end{center}
+Right $\triangle$\quad $a^2+b^2=c^2\Rightarrow\sin^2+\cos^2=1$.\quad Angles $\pi\to180^\circ,\ \pi/6\to30^\circ$.
+% Source p. 16
+\topic{Trig}
+\[\begin{array}{c|ccc}&\sin&\cos&\tan\\\hline0&0&1&0\\\pi/6\ (30^\circ)&1/2&\sqrt3/2&\sqrt3/3\\\pi/4\ (45^\circ)&\sqrt2/2&\sqrt2/2&1\\\pi/3\ (60^\circ)&\sqrt3/2&1/2&\sqrt3\\\pi/2\ (90^\circ)&1&0&/\end{array}\]
+\newpage
+% Source p. 17
+\topic{3D geometry}
+1. 画图，感觉。\quad 2. 找垂直 $\to a^2+b^2=c^2,\ \sin,\cos$.
+
+3. \qquad $\sqrt{a^2+b^2}$，$\sqrt{a^2+b^2+c^2}$ \qquad 4. 展开图 $3D\to2D$
+\begin{center}\begin{tikzpicture}[scale=.72]
+\draw[curve](0,0)rectangle(4,2)(1,1)rectangle(5,3)(0,0)--(1,1)(0,2)--(1,3)(4,2)--(5,3)(4,0)--node[right]{$b$}(5,1)--node[right]{$c$}(5,3)(0,0)--node[below]{$a$}(4,0);
+\draw[red](5,3)--(0,2)--(5,1);
+\draw[curve](10,0)grid(11,4)(9,2)grid(12,3);
+\end{tikzpicture}\end{center}
+Cube, shortest distance on surface $\to$ straight line.
+% Source p. 18
+\question
+The diagram shows a square-based pyramid with base $PQRS$ and vertex $O$. All the edges of the pyramid are of length 20 metres.
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw(0,0)node[below]{$S$}--(3,0)node[below]{$R$}--(4.5,1.3)node[right]{$Q$}--(2,4)node[above]{$O$}--cycle (2,4)--(3,0);
+\draw[dashed](0,0)--(1.5,1.3)node[below]{$P$}--(4.5,1.3)(1.5,1.3)--(2,4);
+\draw[red,->](1.5,1.3)--(1,2)--(2.5,2)node[pt]{};
+\node at(6,3.6){[diagram not to scale]};
+\draw[curve](8,2)node[left]{$P$}--(10.6,3.5)node[above]{$O$}--(13.2,2)node[right]{$R$}--(10.6,.5)node[below]{$S$}--cycle(10.6,.5)--(10.6,3.5)(8,2)--(11.9,2.75)node[pt]{};
+\end{tikzpicture}\end{center}
+Find the shortest distance, in metres, \underline{along the outer surface} of the pyramid from $P$ to the midpoint of $OR$.
+\begin{multicols}{5}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$10\sqrt{5-2\sqrt3}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$10\sqrt3$
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}$10\sqrt5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$10\sqrt7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$10\sqrt{5+2\sqrt3}$
+\end{multicols}
+
+\newpage
+% Source p. 19
+\[\begin{array}{c|ccc}&\sin&\cos&\tan\\\hline\text{range}&[-1,1]&[-1,1]&\text{all reals}\\\text{period}&2\pi&2\pi&\pi\\\text{max when}&\pi/2+2k\pi&2k\pi&/\\\text{min when}&3\pi/2+2k\pi&\pi+2k\pi&/\\\text{zeros}&k\pi&\pi/2+k\pi&k\pi\\\text{asymptote}&&&\pi/2+k\pi\end{array}\quad k\in\Z\]
+\begin{center}\begin{tikzpicture}[x=.55cm,y=.75cm]
+\foreach \x in {0,9,18}\draw(\x-1,0)--(\x+7,0)(\x,-1.3)--(\x,1.3);
+\draw[curve,domain=0:6.28]plot(\x,{sin(\x r)}) plot({9+\x},{cos(\x r)});
+\draw[curve,domain=-1:1]plot({18+\x},{tan(\x r)});
+\end{tikzpicture}\end{center}
+% Source p. 20
+Formula \quad $\sin^2 x+\cos^2 x=1,\quad\tan x=\dfrac{\sin x}{\cos x},\quad1=\sin^2 x+\cos^2 x$.
+
+$\sin/\cos/\tan=C$ 有几个解，在一个周期内。
+\[\begin{array}{c|ccc}&C=\pm1&-1<C<1&C<-1,\ C>1\\\sin&1&2&0\\\cos&1&2&0\end{array}\qquad\tan:\ \text{always 1 sol.}\]
+特：$\sin,\ 0\le x\le2\pi,\ C=0$，3。
+\begin{center}\begin{tikzpicture}[scale=.58]
+\draw(-.5,0)--(7,0);\draw[curve,domain=0:6.283]plot(\x,{sin(\x r)}) plot({9+\x},{cos(\x r)});
+\draw[fill=white](6.28,0)circle(.1)(15.28,1)circle(.1);
+\draw[curve,domain=-1:1]plot({19+\x},{tan(\x r)});
+\foreach \y in {-.6,0,.6}\draw(17.5,\y)--(20.5,\y);
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 21
+\topic{经典}
+\question
+Find $\sin^20^\circ+\sin^21^\circ+\cdots+\sin^289^\circ+\sin^290^\circ$.
+
+91 项。$\sin^290^\circ=\cos^20^\circ$ etc.\quad 45 pairs，剩 $\sin^245^\circ=\frac12$，$\therefore\boxed{45.5}$.
+\question
+This question is about pairs of functions $f$ and $g$ that satisfy
+\[f(x)-g(x)=2\sin x,\qquad f(x)g(x)=\cos^2 x\]
+for all real numbers $x$.
+
+\underline{Across all solutions for $f(x)$}, what is the minimum value that $f(x)$ attains for any $x$?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$1-\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-1-\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$-1$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$-2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$-3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$-4$
+\end{multicols}
+
+多种可能。M1.\quad $1=1^2=(-1)^2$
+\[\cos^2x=1-\sin^2 x=(1+\sin x)(1-\sin x)=(-1+\sin x)(-1-\sin x)\]
+\[f=-1+\sin x\]
+M2.\quad $g=f-2\sin x,\quad f(f-2\sin x)=\cos^2 x$
+% Source p. 22
+\[f^2-2\sin x\,f-\cos^2 x=0,\qquad-\cos^2 x=\sin^2 x-1\]
+\[\text{Factorise}\quad\begin{array}{cc}1&-(\sin x+1)\\1&-(\sin x-1)\end{array}\qquad f=\sin x\pm1\ \checkmark\]
+\[\text{Formula}\qquad f=\frac{2\sin x\pm\overbrace{\sqrt{4\sin^2 x+4\cos^2 x}}^{\sqrt4}}2=\sin x\pm1\]
+\end{document}

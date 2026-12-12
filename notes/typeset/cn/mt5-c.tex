@@ -1,0 +1,358 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries 数学 (Math) 5}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1–2
+\topic{导数 (derivative)}
+从定义出发 (first principles) \quad 函数 (function) $f(x)$.
+\[f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h\]
+\begin{center}\begin{tikzpicture}
+\draw[domain=0:3]plot(\x,{.2*(\x)^2+.3});
+\draw[thick](1.5,.75)--(2.5,1.55);
+\draw[dashed](1.5,.75)--(1.5,0)node[below]{$x$}(2.5,1.55)--(2.5,0)node[below]{$x+h$};
+\node at(-4,.75){$f'(x)$ 是切线 (tangent) 的斜率 (gradient)};
+\end{tikzpicture}\end{center}
+距离 (distance) $x$，速率 (speed) $v=\frac{dx}{dt}$。\quad $f'(x)$ 表示变化率 (rate of change)。
+\[\text{记号}\quad y',\quad\frac{dy}{dx},\quad\frac{d^2y}{dx^2},\ y''\qquad \text{公式}\quad\boxed{(x^n)'=nx^{n-1}}\quad n\text{ 为任意实数}\]
+求导法则 \quad 1. 加法 (sum rule) $(f+g)'=f'+g'$ \quad 2. 乘法 (product rule) $(fg)'=f'g+g'f$。
+\[\text{商法则 (quotient rule)}\quad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\qquad 3.\ \text{链式法则 (chain rule)}\quad[f(g)]'=f'(g)\cdot g'\]
+% Source p. 3
+\[(\text{常数})'=0\quad x^0,\quad(\sqrt x)'=(x^{1/2})'=\tfrac12x^{-1/2}=\frac1{2\sqrt x},\quad\left(\frac1x\right)'=(x^{-1})'=-x^{-2}=-\frac1{x^2}\]
+例： $\left(\frac{(3x+2)^2}{\sqrt x}\right)'=?$\quad 1. $\cancel{\text{商法则}}$ \quad 2. 展开 \yes\ 一定要展开。
+
+例： $\frac{(3x+2)^2}{\sqrt x+1}$ 使用商法则。
+\question
+1\quad Which of the following is an expression for the first derivative with respect to $x$ of
+\[\frac{x^3-5x^2}{2x\sqrt x}=\frac{x^3-5x^2}{2x^{3/2}}=\frac12x^{3/2}-\frac52x^{1/2}\]
+% The source ends part-way through D.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-\frac{\sqrt x}2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\frac{\sqrt x}4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\frac{3x-5}{4\sqrt x}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac{3\sqrt x-5}{4\sqrt x}$
+\end{multicols}
+
+% Source p. 4
+\topic{函数图像 (graph) \quad $y=x$}
+$y'=0$ 驻点 (stationary point)，转折点 (turning point)。\quad $y'=0$ 驻点。
+\begin{center}\begin{tikzpicture}[scale=.8]
+\foreach \s/\a/\lab in {-1/0/{\text{极大值}\Leftarrow y''<0},1/6/{\text{极小值}\Leftarrow y''>0}}{
+\draw[curve,domain=-1:1]plot({\a+\x},{\s*\x*\x});
+\draw(\a-.7,0)--(\a+.7,0);\node[pt]at(\a,0){};
+\node at(\a+3,0){$\lab$};}
+\end{tikzpicture}\end{center}
+$y''=0$ 处可能是极大值 (local maximum)、极小值 (local minimum)，也可能两者都不是。
+\begin{center}\begin{tikzpicture}[scale=.75]
+\foreach \a/\n/\s/\l in {0/3/1/{y=x^3,\ y''(0)=0},6/4/1/{y=x^4,\ y''(0)=0,\ \min},12/4/-1/{y=-x^4,\ \max}}{
+\draw[curve,domain=-1:1]plot({\a+\x},{\s*(\x)^\n});
+\node at(\a,-1.45){$\l$};}
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 5–6
+$y'>0\Rightarrow$ 严格递增 (strictly increasing)，$x_1<x_2\Rightarrow y(x_1)<y(x_2)$.
+
+$y'<0\Rightarrow$ 严格递减 (strictly decreasing)。\quad 例如 $y=x^3$ 严格递增，但 $y'(0)=0$。
+\[y''<0\quad\cap\quad\text{向下弯曲，凹函数 (concave, cave)}\qquad y''>0\quad\cup\quad\text{向上弯曲，凸函数 (convex)}\]
+\[y''=0\quad\text{拐点 (point of inflection)}\]
+\begin{center}\begin{tikzpicture}[x=1.25cm]
+\foreach \a/\b/\c in {-1.43/-.577/cyan,-.577/.577/yellow,.577/1.43/cyan}{
+\draw[line width=5pt,draw=\c!50,domain=\a:\b]plot(\x,{2*(\x*\x-1)^2});}
+\draw[domain=-1.43:1.43,samples=80]plot(\x,{2*(\x*\x-1)^2});
+\foreach \x in {-1,0,1}\node[pt]at(\x,{2*(\x*\x-1)^2}){};
+\foreach \x in {-.577,.577}\fill(\x,.889)circle(1.5pt);
+\node at(0,2.55){凹};\node at(0,-.4){凸};
+\draw[<-](.577,.889)--(1.95,1.48)node[right]{拐点};
+\node at(3.2,.3){3 个驻点};
+\end{tikzpicture}\end{center}
+在 $x=a,\ y=f(x)$ 处，切线的斜率 $=f'(a)$。
+\[\text{切线方程}\quad y-f(a)=f'(a)(x-a)\]
+\[\text{法线 (normal) 的斜率}=-\frac1{f'(a)},\qquad\text{法线方程}\quad y-f(a)=-\frac1{f'(a)}(x-a)\]
+% Source p. 7
+\question
+The function $f$ is given by $f(x)=x^{1/7}(x^2-x+1)$.
+
+Find the fraction of the interval $0<x<1$ for which $f(x)$ is decreasing.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\ans{A}}$\frac2{15}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\frac15$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\frac13$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\frac12$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\frac23$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\frac45$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$\frac{13}{15}$
+\end{multicols}
+
+\[\frac17(x-1+x^{-1})<-2x+1\quad\text{展开}\to3,\quad f(x)=x^{15/7}-x^{8/7}+x^{1/7}\]
+\[0>f'(x)=\tfrac{15}7x^{8/7}-\tfrac87x^{1/7}+\tfrac17x^{-6/7}=\underbrace{\tfrac17x^{-6/7}}_{>0}(15x^2-8x+1)<0\]
+\begin{center}\begin{tikzpicture}[x=8cm]
+\draw(0,0)--(1,0);
+\foreach \x/\l in {0/0,.2/{\frac15},.333/{\frac13},1/1}\draw(\x,.08)--(\x,-.08)node[below]{$\l$};
+\draw[red,thick](.2,0)--(.333,0);\draw[red,domain=.14:.4]plot(\x,{50*(\x-.2)*(\x-.333)});
+\node at(1.4,0){$\begin{array}{cc}3&1\\5&1\end{array}\quad\frac13-\frac15$};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 8
+\topic{应用题 \quad 求最大值 (maximum) 或最小值 (minimum)}
+\[\frac{df}{dx}=0\to\begin{cases}1\text{ 个驻点}\quad\text{大概率答案}\\>1\quad\text{需说明为何是最大值或最小值}\end{cases}\]
+\question
+A rectangle is drawn in the region enclosed by the curves $p$ and $q$, where
+\[p(x)=8-2x^2,\qquad q(x)=x^2-2\]
+such that the sides of the rectangle are parallel to the $x$- and $y$-axes.
+
+What is the maximum possible area of the rectangle?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\cancel{\frac{26}9}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\cancel{\frac{52}9}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\cancel{\frac{4\sqrt6}3}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\cancel{\frac{8\sqrt6}3}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\cancel{4\sqrt2}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\cancel{8\sqrt2}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$\frac{20\sqrt{10}}9$
+\par\hangindent=2em\makebox[2em][l]{\ans{H}}$\frac{40\sqrt{10}}9$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}
+\begin{scope}[y=.25cm]
+\draw[curve,domain=-2.3:2.3]plot(\x,{8-2*\x*\x})plot(\x,{\x*\x-2});
+\draw(-1,-1)rectangle(1,6);\draw[<->](0,-1)--node[above]{$x$}(1,-1);
+\draw[<->,red](-1.1,-1)--node[left,xshift=-.38cm]{$y$ 坐标之差}(-1.1,6);
+\end{scope}
+\begin{scope}[shift={(6,.6)},y=.09cm]
+\draw(-2,0)--(2,0)(0,-18)--(0,18);
+\draw[curve,domain=-2.1:2.1]plot(\x,{20*\x-6*(\x)^3});
+\draw[red](-.949,-12.65)--(-.949,0)node[above]{$-\frac3{\sqrt{10}}$}(.949,12.65)--(.949,0)node[below]{$\frac3{\sqrt{10}}$};
+\end{scope}
+\end{tikzpicture}\end{center}
+\[x>0,\quad A=\underbrace{2x}_{>0}(p-q)=20x-6x^3,\quad\frac{dA}{dx}=20-18x^2=0,\quad x^2=\frac9{10},\ x=\frac3{\sqrt{10}}\]
+% Source p. 9
+\question
+The following shape has two lines of reflectional symmetry.
+\begin{center}\begin{tikzpicture}[scale=.36]
+\draw[fill=gray](0,0)node[left]{$M$}--node[left]{$10$}(0,10)node[left]{$N$}--node[above]{$10$}(10,10)node[right]{$O$}--node[right]{$10$}(10,0)node[right]{$P$}--node[below]{$10$}cycle;
+\draw[fill=white](0,2.4)node[left]{$R$}--(7.6,10)node[above]{$S$}--(10,7.6)node[right]{$T$}--(2.4,0)node[below]{$U$}--cycle;
+\node at(5,5){20};\node at(-.6,1.2){$x$};\node at(5,-2){[diagram not to scale]};
+\node at(21,5){不是令导数 $=0$};
+\end{tikzpicture}\end{center}
+$MNOP$ is a square of perimeter 40 cm. The vertices of rectangle $RSTU$ lie on the edge of square $MNOP$. $MR$ has length $x$ cm.
+
+What is the \underline{largest possible} value of $x$ such that $RSTU$ has area $20\,\mathrm{cm}^2$?
+% The printed option F is covered in the source. The written F has a blank line.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\sqrt{10}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$2\sqrt{15}$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$10\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$5+\sqrt5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}\underline{\hspace{1cm}}
+\end{multicols}
+
+正方形 (square) $MNOP$ 的面积 (area) 为 $10^2=100$。
+三角形 (triangle) $MRU$ 和 $OST$ 的面积均为 $\frac12x^2$，所以这两个三角形的总面积为 $x^2$。
+同理，$NRS$ 和 $PTU$ 的面积均为 $\frac12(10-x)^2$，所以这两个三角形的总面积为 $(10-x)^2$。
+因此，矩形 (rectangle) $RSTU$ 的面积为
+\[100-x^2-(10-x)^2=100-x^2-(100-20x+x^2)=20x-2x^2=2x(10-x).\]
+已知 $A=20$，所以要求解方程 $2x(10-x)=20$。
+展开并整理得 $2x^2-20x+20=0$，两边同除以 2 化简为 $x^2-10x+10=0$。
+利用求根公式 (quadratic formula) 可求出 $x$ 的可能取值，得到
+\[x=\frac{10\pm\sqrt{(-10)^2-4\times1\times10}}2=\frac{10\pm\sqrt{60}}2=5\pm\sqrt{15}.\]
+其中较大的值为 $5+\sqrt{15}$，故选 F。
+% Source p. 10
+\topic{积分 (integration)}
+\[\int x^n\dd x=\frac1{n+1}x^{n+1}+C,\quad n\text{ 为实数 (real number)},\quad n\ne-1\]
+\[n=-1:\qquad\int\frac1x\dd x=\ln|x|+C\]
+例： $\int\frac{(3x+1)^2}{\sqrt x}\dd x$ 一定要展开，$\int x(x+1)^2\dd x$ 展开。
+% Source p. 11
+\topic{微积分基本定理 (fundamental theorem of calculus)}
+\[1.\quad\text{若 }F'(x)=f(x),\quad\text{则 }\int_a^b f(x)\dd x=F(b)-F(a)\]
+\[2.\quad\frac d{dx}\int_a^x f(t)\dd t=f(x)\qquad t\text{ 为哑变量 (dummy variable)}\]
+3 个 $x$，一点都不能变。
+\[\text{例}\quad\frac d{dx}\int_0^x t^2e^{t^2}\dd t=x^2e^{x^2}\]
+% Source p. 12
+\question
+Given the following statements about a function $f$
+\[f''(x)=a\text{ for all }x,\qquad f(0)=1,\ f(1)=2,\qquad\int_0^1 f(x)\dd x=1\]
+find the value of $a$.
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$-6$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$-3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$-2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$3$
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}$6$
+\end{multicols}
+
+\[f'(x)=ax+\boxed C,\quad f(x)=\frac a2 x^2+Cx+D,\quad\begin{cases}f(0)=1\\f(1)=2\end{cases}\]
+\[\left[\frac a6x^3+\frac C2x^2+Dx\right]_0^1=1,\quad D=1,\quad a=6\]
+\newpage
+% Source p. 13
+\topic{可分离变量的微分方程 (separable differential equation)}
+例： $\frac{dy}{dx}=2xy$，把含 $y$ 的项放在一起，把含 $x$ 的项放在一起。
+\[\int\frac1y\dd y=\int2x\dd x,\qquad\ln|y|=x^2+\boxed C\ \checkmark\]
+\question
+It is given that
+\[\frac{dV}{dt}=\frac{24\pi(t-1)}{1+\sqrt t}\quad\text{for }t\ge1\]
+and $V=7$ when $t=1$. Find the value of $V$ when $t=9$.
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$208\pi+7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$216\pi+7$
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}$224\pi+7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$416\pi+7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$608\pi+7$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$744\pi+7$
+\end{multicols}
+
+\[\int\dd V=\int\frac{24\pi(t-1)}{\sqrt t+1}\dd t=\int24\pi(\sqrt t-1)\dd t\]
+\[V=24\pi\left(\tfrac23 t^{3/2}-t\right)+C,\quad t=1,\ V=7\Rightarrow C=8\pi+7,\quad t=9\]
+% Source p. 14–15
+\topic{定积分 (definite integral) 与面积 (area)}
+\[\int_a^b f(x)\dd x\qquad b>a\ \checkmark,\quad b<a\text{ 也可以}\quad\int_a^b f(x)\dd x=-\int_b^a f(x)\dd x\]
+\[b=a,\quad\int_a^b\cdots=0\]
+\[\int_a^b f(x)\dd x+\int_b^c f(x)\dd x=\int_a^c f(x)\dd x\qquad\text{不一定有 }a<b<c\]
+积分 $=$ 有向面积 (signed area)。
+\[\int_a^b>0\quad\text{面积}>0,\quad\int_a^b<0\quad\text{面积}>0,\quad\text{面积}=\left|\int_a^b\right|\]
+分段 (split into intervals)
+\begin{center}\begin{tikzpicture}
+\draw(0,0)node[left]{$a$}--(6.28,0)node[right]{$c$};
+\draw[curve,domain=0:6.28]plot(\x,{sin(\x r)});\node[above]at(3.14,0){$b$};
+\node at(10,0){$\displaystyle\text{总面积}=\int_a^b+\left|\int_b^c\right|=\int_a^b-\int_b^c\quad\cancel{\int_a^c}$};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 16
+例： $\int_0^2\sqrt{4-x^2}\dd x=\tfrac14\pi r^2=\pi$.\quad $y>0,\ y^2=4-x^2\Rightarrow x^2+y^2=4$ 圆 (circle)。
+\begin{center}\begin{tikzpicture}
+\draw[->](-2.5,0)--(2.6,0)node[right]{$x$};\draw[->](0,-.7)--(0,2.5);
+\draw(-2,0)arc(180:0:2)node[below]{2};
+\fill[pattern=north east lines,pattern color=red](0,0)--(2,0)arc(0:90:2)--cycle;\node[left]at(0,2){2};
+\draw[curve](4,0)--(5.5,0)arc(0:90:1.5)--cycle (7,0)--(10,0)arc(0:180:1.5);
+\end{tikzpicture}\end{center}
+\[r>0,\quad\int_0^r\sqrt{r^2-x^2}\dd x=\tfrac14\pi r^2,\qquad\int_{-r}^r\sqrt{r^2-x^2}\dd x=\tfrac12\pi r^2\]
+$\int$，图像 $\to$ 尽量画。
+% Source p. 17
+\question
+The area enclosed between the line $y=mx$ and the curve $y=x^3$ is 6.
+
+What is the value of $m$?
+\begin{multicols}{6}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\sqrt3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\sqrt6$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$2\sqrt3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$2\sqrt6$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}
+\draw[domain=-1.25:1.25]plot(\x,{(\x)^3});\draw[curve](-1.5,-1.5)--(1.5,1.5);\node[pt,label=right:{$(\sqrt m,m\sqrt m)$}]at(1,1){};
+\node at(8,0){$\displaystyle\int_0^{\sqrt m}(mx-x^3)\dd x=3$};
+\end{tikzpicture}\end{center}
+\[\left[\frac{mx^2}2-\frac14x^4\right]_0^{\sqrt m}=3,\quad\frac{m^2}2-\frac14m^2=3,\quad m^2=12\]
+% Source p. 18
+\question
+$p$ is a positive constant. Find the area enclosed between the curves $y=p\sqrt x$ and $x=p\sqrt y$.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\frac23p^{5/2}-\frac12p^2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\frac43p^{5/2}-p^2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\frac{p^4}6$
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}$\frac{p^4}3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\frac23p^3-\frac12p^4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\frac43p^3-p^4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$2p^4$
+\end{multicols}
+
+互为反函数 (inverse functions)，图像关于 $y=x$ 对称。
+\begin{center}\begin{tikzpicture}[scale=.85]
+\draw(-1,0)--(5,0)(0,-.5)--(0,4.5);
+\fill[pattern=north east lines,pattern color=ink,domain=0:3]plot({\x*\x/3},\x)--plot[domain=3:0](\x,{\x*\x/3})--cycle;
+\draw[curve,domain=0:3.6]plot({\x*\x/3},\x)node[right]{$y=p\sqrt x$} plot(\x,{\x*\x/3})node[above]{$x=p\sqrt y$};
+\draw[red](0,0)--(4,4);
+\node[align=center]at(11,2){$x=p\sqrt x,\quad x=p^2$\\$y=\frac1{p^2}x^2$\\$\displaystyle\int_0^{p^2}\left(x-\frac1{p^2}x^2\right)\dd x$};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 19–20
+\topic{$\int$ 表示面积 (area)}
+函数 $f(x)$，$x$ 为实数，$a<b$.
+\[1.\quad (\forall x,\ f(x)>0)\Rightarrow\int_a^b f(x)>0,\qquad (\forall x,\ f(x)<0)\Rightarrow\int_a^b f(x)<0\]
+\[f(x)=|\cdot|,\qquad f(x)=(\ )^2,\qquad f(x)=2^x\]
+\[2.\quad\int_a^b f(x)>0\Rightarrow\text{不一定对所有 }x\text{ 都有 }f(x)>0,\quad\text{但存在 }x\text{ 使得 }f(x)>0\]
+\[\boxed{23'\mathrm{P2}\ 20}\qquad\int_a^b f(x)<0\Rightarrow\text{不一定对所有 }x\text{ 都有 }f(x)<0,\quad\text{但存在 }x\text{ 使得 }f(x)<0\]
+\[(\forall x,\ f(x)>g(x))\Rightarrow(\forall x,\ f(x)-g(x)>0)\]
+\[\Rightarrow\int_a^b(f(x)-g(x))\dd x>0\Rightarrow\int_a^b f(x)\dd x>\int_a^b g(x)\dd x\]
+% Source p. 21
+\topic{梯形法则 (trapezium rule)}
+通过估算面积来估算积分 $\int$。 \quad 例：用梯形法则估算 $\int_0^\pi\sin x\dd x$，分为 4 个小区间 (strips)。
+\begin{center}\begin{tikzpicture}[x=2cm,y=2cm]
+\draw[domain=0:3.142]plot(\x,{sin(\x r)});
+\draw[ink,pattern=north east lines,pattern color=ink](0,0)--(.785,.707)--(1.571,1)--(2.356,.707)--(3.142,0)--cycle;
+\foreach \i/\l in {0/0,1/{\pi/4},2/{\pi/2},3/{3\pi/4},4/\pi}\draw[ink](.7854*\i,0)node[below]{$\l$}--({.7854*\i},{sin(45*\i)});
+\end{tikzpicture}\end{center}
+面积 $\approx$ 三角形 $+$ 梯形 $+$ 梯形 $+$ 三角形 $=2\times$ 三角形 $+2\times$ 梯形
+\[=2\times\frac12\cdot\frac\pi4\cdot\frac{\sqrt2}2+2\times\frac12\cdot\frac\pi4\left(\frac{\sqrt2}2+1\right)<2\quad\checkmark\]
+估计值 (estimate) $<$ 真实值，低估 (underestimate)。\quad 估计值 $>$ 真实值，高估 (overestimate)。
+% Source p. 22–23
+\begin{center}\begin{tikzpicture}[scale=.74]
+\foreach \a/\s/\l in {0/1/高估,5/-1/低估,10/1/高估,15/-1/低估}{
+\begin{scope}[xshift=\a cm]
+\pgfmathsetmacro{\h}{\a<8 ? 1.6 : -1.6}
+\draw[->](-2,0)--(2,0)node[right]{$x$};
+\draw[domain=-1.35:1.35]plot(\x,{\h+.6*\s*\x*\x});
+\draw[curve](-.6,0)--(-.6,{\h+.216*\s})--(1,{\h+.6*\s})--(1,0);
+\node at(0,-3){\l};
+\end{scope}}
+\end{tikzpicture}\end{center}
+总结 \quad 高估 $\cup$ 凸函数 (convex) $f''>0$，低估 $\cap$ 凹函数 (concave) $f''<0$。与正负无关。
+\newpage
+% Source p. 24
+\question
+The function $f$ is such that $0<f(x)<1$ for $0\le x\le1$.
+
+The trapezium rule with $n$ equal intervals is used to estimate $\int_0^1 f(x)\dd x$ and produces an \underline{underestimate}.
+
+Using the same number of equal intervals, for which one of the following does the trapezium rule produce an \underline{overestimate}?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\int_0^1(f(x)+1)\dd x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$\int_0^1 2f(x)\dd x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$\int_{-1}^0 f(x+1)\dd x$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$\int_{-1}^0 f(-x)\dd x$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$\int_0^1(1-f(x))\dd x$
+
+改变凹凸性 (concavity)。\quad C $x+1\to0,1$，D $f(-x)$ 关于 $y$ 轴翻折 \no，$f\to-f$ 上下翻折 $\cap\to\cup$。
+\[\text{被积函数 (integrand)}''\quad\begin{array}{c|ccccc}&A&B&C&D&E\\\hline&f''&2f''&f''(x+1)&(-1)^2 f''(-x)&-f''(x)\end{array}\]
+% Source p. 25
+\question
+The trapezium rule with 4 strips is used to estimate the integral:
+\[\int_{-2}^2\sqrt{4-x^2}\dd x=\tfrac12\pi r^2\]
+What is the \underline{positive difference} between the \underline{estimate} and the \underline{exact value} of the integral?
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$2(\pi-2-2\sqrt3)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$2(\pi-1-\sqrt3)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$2(2\pi-1-\sqrt3)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$4(\pi-1-\sqrt3)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$2\pi-3\sqrt3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$4\pi-6\sqrt3$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}
+\draw(-2,0)arc(180:0:2)--cycle;\draw[curve](-2,0)--(-1,1.732)--(0,2)--(1,1.732)--(2,0);
+\foreach \x in {-2,-1,0,1,2}\draw[ink](\x,0)node[below]{$\x$}--(\x,{sqrt(4-\x*\x)});
+\end{tikzpicture}\end{center}
+\end{document}

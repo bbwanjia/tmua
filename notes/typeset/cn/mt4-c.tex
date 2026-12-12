@@ -1,0 +1,325 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries 数学 (Math) 4}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\topic{根的个数 (number of roots)}
+例： $\cos x=\sqrt x$，$\sin/\cos$ 的值域 (range) 为 $[-1,1]$.\quad $\sqrt x>1$ 再也没有解，$\sqrt x<1$ 画图。
+\begin{center}\begin{tikzpicture}
+\foreach \a in {0,6}{
+\draw(\a-1,0)--(\a+3.5,0)(\a,-.6)--(\a,2.2);
+\draw[curve,domain=0:1.8]plot({\a+\x*\x},\x)node[right]{$y=\sqrt x$};}
+\draw[domain=0:3.142]plot({6+\x},{sin(\x r)})node[right]{$\sin x$};
+\draw[dashed](7.57,0)node[below]{$\pi/2$}--(7.57,1.25);
+\end{tikzpicture}\end{center}
+% Source p. 2
+\question
+How many real solutions are there to the equation $3\cos x=\sqrt x$ where $x$ is in radians?
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$1$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$5$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}infinitely many
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[x=.8cm,y=.53cm]
+\draw(0,-3.2)--(0,4)(0,0)--(13,0);
+\draw[curve,domain=0:12.57,samples=130]plot(\x,{3*cos(\x r)});
+\draw[domain=0:3.55]plot({\x*\x},\x);
+\foreach \k in {2,3,4}\draw[dashed]({\k*pi},0)node[below]{$\k\pi$}--({\k*pi},3.5);
+\foreach \x in {1.197,5.589,6.8}\draw[red](\x,{sqrt(\x)})circle(.085);
+\node[left] at(0,3){3};\node at(4,3.8){$2<\sqrt{2\pi}<3$};\node at(10,4.2){$\sqrt{3\pi}>3$};
+\end{tikzpicture}\end{center}
+% Source p. 3
+\topic{函数图像 (graphs of functions) \quad $x^n$}
+\begin{center}\begin{tikzpicture}[scale=.78]
+\foreach \a/\b in {0/1,4/2,8/3,12/12,16/13}{
+\begin{scope}[xshift=\a cm]
+\draw[curve,domain=-1.03:1.03,samples=70]plot(\x,{(\x)^\b});
+\ifnum\b<4\node at(0,1.65){$\b$};\else
+\node at(0,1.65){\ifnum\b=12 偶数\else 奇数\fi};
+\node at(-1,-.32){$-1$};\node at(1,-.32){1};\fi\end{scope}}
+\node at(14,2.35){$n\to\infty$};
+\foreach \a/\b in {1/1,6/2,12/6,16/7}{
+\begin{scope}[shift={(\a,-4)}]
+\draw(-1.8,0)--(1.8,0)(0,-1.6)--(0,1.6);
+\foreach \s in {-1,1}\draw[curve,domain={1/1.6^(1/\b)}:1.8]plot({\s*\x},{1/((\s*\x)^\b)});
+\node at(0,1.95){\ifnum\b<3 $-\b$\else\ifnum\b=6 偶数\else 奇数\fi\fi};
+\end{scope}}
+\node at(14,-1.38){$n<0$，较大};
+\end{tikzpicture}\end{center}
+FP1 有理函数 (rational functions)。技巧：已知 $y=f(x)$，画 $y=(f(x))^2,\ y=\frac1{f(x)}$.
+% Source p. 4
+1. $y=(f(x))^2$，零点 (zeros)，$\infty$ 不变。$f(x)=1$ 不变。$0<f(x)<1$ 变小，$f(x)>1$ 变大，$f(x)<0$ 先翻折。
+
+当 $f(x)=0$ 时，斜率 (gradient) $=0$ 或 $\infty$.\quad $\frac{dy}{dx}=\frac d{dx}(f^2)=2f\frac{df}{dx}$.
+
+2. $0\longleftrightarrow$ 竖直渐近线 (vertical asymptote)
+\newpage
+% Source p. 5–6
+\topic{图像变换 (transformations) \quad $y=f(x)$}
+\[\begin{array}{ccll}\text{伸缩 (stretch)}&x&\text{倍数 }k&y=f(\tfrac1k x)\\&y&k&\tfrac1k y=f(x),\ y=kf(x)\\\text{平移 (translation)}&x\leftarrow&c\text{ 个单位}&y=f(x+c)\\&y\uparrow&c&y=f(x)+c\end{array}\]
+变换前，$x=1$ 时 $y=f(1)$。变换后，$x=k$ 时 $y=f(1)$。
+\begin{center}\begin{tikzpicture}[scale=.7]
+\draw(-1,0)--(5,0)(0,-.5)--(0,3);
+\foreach \k/\l in {1/1,2/k}{
+\draw[curve,domain=-.3:2.4]plot({\k*\x},{(\x-1)^2+.7});
+\draw[dashed](\k,0)node[below]{$\l$}--(\k,.7);}
+\node at(11,1.4){总体顺序\quad $y=k_1 f(\frac1{k_2}x+c_2)+c_1$};
+\end{tikzpicture}\end{center}
+先 $+c_2$，再 $\times\frac1{k_2}$，作用于 $x$ 本身。先 $\times k_1$，再 $+c_1$，作用于整体外部。
+\[y=f(x)\to y=f(x+c_2)=g(x)\to y=g(\tfrac1{k_2}x)=f(\tfrac1{k_2}x+c_2)\]
+\[y=f(x)\xrightarrow{\text{平移}}y=f(x)+c_1\xrightarrow{\text{伸缩}}y=k_1(f(x)+c_1)\]
+\question
+A sequence of translations is applied to the graph of $y=x^3$ $\to$ 1 个驻点 (stationary point)
+
+Which of the following graphs could be the result of this sequence of translations?
+\[\begin{array}{cl}\mathrm I&y=x^3-3x^2+9x-27\quad\times\\\text{\ans{II}}&y=x^3-9x^2+27x-3\\\mathrm{III}&y=27x^3-9x^2+x-3\quad\times\quad\text{伸缩}\end{array}\]
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+\[y=(x-a)^3+b=x^3-3ax^2+3a^2x\underbrace{-a^3+b}_{\text{任意，不看}}\quad a,b\text{ 任意}\]
+\[(a+b)^n=\sum\binom nk a^kb^{n-k}\qquad\text{杨辉三角 (Pascal's triangle)}\quad\begin{array}{c|ccccc}0&1\\1&1&1\\2&1&2&1\\3&1&3&3&1\\4&1&4&6&4&1\end{array}\]
+第 $n$ 行第 $k$ 个 $=\binom nk$.
+\[(a+b)^2=1a^2+2ab+1b^2,\quad(a+b)^3=a^3+3a^2b+3ab^2+b^3\]
+\newpage
+% Source p. 7–8
+\topic{穿根法 \quad 多项式 (polynomial)，因式分解 (factorisation) $\to$ 图像}
+例： $(x-1)(x-2)$，$(x-1)(x-2)(x-3)$ 右上，前面 $-(x-1)(x-2)(x-3)$ 右下。
+\begin{center}\begin{tikzpicture}[scale=.83]
+\draw(0,0)--(3,0);\draw[curve,domain=.3:2.7]plot(\x,{2*(\x-1)*(\x-2)});
+\foreach \i in {1,2}\node at(\i,-.3){$\i$};
+\foreach \a/\s in {4/1,9/-1}{
+\begin{scope}[xshift=\a cm]
+\draw(0,0)--(4,0);\draw[curve,domain=.6:3.4]plot(\x,{\s*(\x-1)*(\x-2)*(\x-3)});
+\foreach \i in {1,2,3}\node at(\i,-.43){$\i$};\end{scope}}
+\node at(16,0){$\begin{array}{ccc|c}>&>&>&+\\>&>&<&-\\>&<&<&+\\<&<&<&-\end{array}$};
+\end{tikzpicture}\end{center}
+跳 \quad $(x-1)(x-2)^2(x-3)^3(x-4)$
+\begin{center}\begin{tikzpicture}
+\draw(0,0)--(8,0);
+\draw[curve](.6,-1)--(1.5,0)..controls(2.2,2)and(2.3,0)..(3,0)..controls(3.7,0)and(3.7,1.7)..(4.5,0)..controls(5,-1.2)and(5.5,-1)..(6,0)--(7,1);
+\foreach \i in {1,2,3,4}\node at(1.5*\i,-.28){$\i$};
+\foreach \s/\a in {1/10,-1/12}{
+\draw(\a-.9,.6)--(\a+.9,.6)(\a-.9,-.6)--(\a+.9,-.6);
+\draw[red,domain=-.73:.73]plot({\a+\x},{.6+\s*\x*\x})plot({\a+\x},{-.6+\s*.65*\x});}
+\end{tikzpicture}\end{center}
+1. 在 $x$ 轴上标出所有根。 \quad 2. 检查是否为 $(x-\_)$ 的形式。
+
+3. 最高次项 (leading term) $+$ 右上，$-$ 右下。\quad 4. 重数 (multiplicity) 分奇偶，奇数包括 1。
+% Source p. 9
+\question
+It is given that
+\[f(x)=x^2(x-1)^2(x-2),\qquad g(x)=-p(x-q)^2(x-r)^2\]
+where $p,q$ and $r$ are positive and $q<r$.
+
+Find the set of values of $q$ and $r$ that guarantees the greatest number of distinct real solutions of the equation $f(x)=g(x)$ for all $p$.
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$q<1$ and $r<1$
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}$q<1$ and $1<r<2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$q<1$ and $r>2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$1<q<2$ and $1<r<2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$1<q<2$ and $r>2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$q>2$ and $r>2$
+\end{multicols}
+
+$\deg(f-g)=5$ \quad \ans{5}
+\begin{center}\begin{tikzpicture}[x=2.18cm,y=1.36cm]
+\begin{scope}[shift={(1.65,1.85)}]
+\draw(-.9,0)--(1.9,0);
+\draw[curve,domain=-.32:1.32]plot(\x,{-4*(\x)^2*(\x-1)^2});
+\node[above]at(0,0){$q$};\node[above]at(1,0){$r$};
+\end{scope}
+\foreach \a/\q/\r in {0/.45/1.5,3.4/-.42/1.56}{
+\begin{scope}[shift={(\a,0)}]
+\draw(-.9,0)--(2.35,0);
+\foreach \i in {0,1}\node at(\i,.27){$\i$};\node at(2.16,.27){$2$};
+\node[red]at(\q,.27){$q$};\node[red]at(\r,.27){$r$};
+\clip(-.9,-2.65)rectangle(2.32,.9);
+\draw[curve,domain=-.8:2.2,samples=260]plot(\x,{6*(\x)^2*(\x-1)^2*(\x-2)});
+\pgfmathsetmacro{\coeff}{\a==0 ? 1.2 : .24}
+\draw[red,domain=-.9:2.4,samples=260]plot(\x,{-\coeff*(\x-(\q))^2*(\x-\r)^2});
+\ifdim\a pt=0pt
+\foreach \x/\y in {-.309/-2.26,.154/-.188,.872/-.084,1.109/-.078,1.971/-.637}\draw[red](\x,\y)circle(1.8pt);
+\else
+\foreach \x/\y in {-.074/-.079,.133/-.149,.783/-.211,1.127/-.107,1.988/-.278}\draw[red](\x,\y)circle(1.8pt);
+\fi
+\end{scope}}
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 10–11
+\topic{绝对值 (absolute value)}
+\[|x|=\begin{cases}x&x\ge0\\-x&x<0\end{cases}\]
+Given $y=f(x)$ draw $y=f(|x|)$, $y=|f(x)|$.
+
+$y=f(|x|)$ \quad 1. 舍去 $x<0$ \quad 2. 关于 $y$ 轴作对称变换 (reflection)。
+
+$y=|f(x)|$ \quad 1. 选取 $f(x)<0$ \quad 2. 关于 $x$ 轴翻折。
+\begin{center}\begin{tikzpicture}[scale=.8]
+\foreach \a in {0,5,10,15}\draw(\a-2,0)--(\a+2,0)(\a,-.9)--(\a,2.5);
+\draw[curve,domain=-1.75:1.75]plot(\x,{abs(\x)})plot({5+\x},{abs(\x-.7)})plot({10+\x},{(abs(\x)-1)^2})plot({15+\x},{abs(\x*\x-1)});
+\draw[dashed,domain=-1:1]plot({15+\x},{\x*\x-1});
+\draw[dashed,domain=-.5:0]plot({10+\x},{(\x-1)^2});
+\node at(5.7,-.25){$a$};
+\foreach \a/\l in {0/{|x|},5/{|x-a|},10/{(|x|-1)^2},15/{|x^2-1|}}\node at(\a,-1.25){$\l$};
+\end{tikzpicture}\end{center}
+考：解的个数 (number of solutions) $\longrightarrow$ 交点 (intersections)。
+% Source p. 12
+\question
+$n$ is the number of points of intersection of the graphs
+\[y=|x^2-a^2|\quad\text{and}\quad y=a^2|x-1|\]
+where $a$ is a real number.
+
+What is the smallest value of $n$ that is \textbf{not} possible?
+\begin{multicols}{5}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$n=1$
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}$n=2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$n=3$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$n=4$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$n=5$
+\end{multicols}
+
+分类讨论 $a$，不妨设 $a\ge0$。
+\begin{center}\begin{tikzpicture}[scale=.93]
+\draw[curve,domain=-1.65:1.65,samples=120]plot(\x,{abs((\x)^2-1)})plot({6+\x},{abs(\x)});
+\node at(-1,-.27){$-a$};\node at(1,-.27){$a$};\node at(6,-.27){1};
+\foreach \i/\a/\lab in {0/1.3/{a>1,\ n=4},1/.7/{0<a<1,\ n=4},2/0/{a=0,\ n=1},3/1/{a=1,\ n=3}}{
+\begin{scope}[shift={({4.2*\i-2},-4.35)}]
+\draw(-1.9,0)--(2,0);\node at(0,-.42){$\lab$};
+\pgfmathsetmacro{\xxscale}{\i==0 ? .65 : 1}
+\pgfmathsetmacro{\yyscale}{\i==0 ? .455 : 1}
+\begin{scope}[xscale=\xxscale,yscale=\yyscale]
+\clip({-2.08/\xxscale},-.1)rectangle({2/\xxscale},{3.17/\yyscale});
+\draw[curve,samples=257,domain=-3.2:3.2]plot(\x,{abs((\x)^2-\a^2)});
+\draw[red,domain=-3.2:3.2,samples=129]plot(\x,{\a^2*abs(\x-1)});
+\end{scope}
+\ifnum\i=1 \node[pt]at(0,.49){};\fi
+\ifnum\i=3 \foreach \x/\y in {-2/3,0/1,1/0}\node[pt]at(\x,\y){};\fi
+\end{scope}}
+\end{tikzpicture}\end{center}
+$a>1$ \quad $\cancel{n=2}$，$n=4$ \yes。\quad $0<a<1$ \quad $x=0,\ y=a^2,\ n\ge2$。\quad $a=0$ \quad $y=x^2$ \& $y=0$.
+\newpage
+% Source p. 13–15
+\topic{数形结合}
+例： $x^2+y^2=1$. Find min/max of $2x+3y$.
+
+柯西–施瓦茨不等式 (Cauchy--Schwarz inequality) $\quad|\mathbf x\cdot\mathbf y|^2\le|\mathbf x|^2|\mathbf y|^2$.
+\[\mathbf x\cdot\mathbf y=|\mathbf x||\mathbf y|\cos\theta,\qquad \mathbf x\parallel\mathbf y,\ \cos\theta=1\]
+\[\R^2:\quad(a_1b_1+a_2b_2)^2\le(a_1^2+a_2^2)(b_1^2+b_2^2)\]
+\[(2x+3y)^2\le(x^2+y^2)(2^2+3^2)=13\]
+\begin{center}\begin{tikzpicture}[scale=.73]
+\draw(-3,0)--(3,0)(0,-2)--(0,2)(0,0)circle(1.5);
+\foreach \s in {-1,1}\draw[curve,domain=-2.9:2.9]plot(\x,{-2*\x/3+\s*1.803});
+\draw[red](0,0)--node[left]{1}(.832,1.248)node[pt]{}--(.832,0)(.832,.14)-|(.972,0);
+\node at(8,0){$2x+3y=C$. Find $C$. $C$ 是 $2x+3y$ 的最大值。};
+\end{tikzpicture}\end{center}
+直线 (line) $y=kx+b$\qquad $\underbrace{ay+bx+c=0}_{\R^2\text{ 中的直线}}\iff y=-\frac ba x-\frac ca$.
+
+例： $2x+3y=C$, $C$ 为常数 (constant)\quad $y=-\frac23 x+\frac C3$.
+\begin{center}\begin{tikzpicture}[scale=.85]
+\foreach \a in {0,6,12}\draw[->](\a-2,0)--(\a+2.7,0)node[right]{$x$};
+\foreach \a in {0,6,12}\draw[->](\a,-1.5)--(\a,2.7)node[above]{$y$};
+\foreach \c in {-1,-.5,0,.5,1}\draw[curve,domain=-2:2]plot(\x,{\c-2*\x/3});
+\draw[curve](5,2)--(8,-1);\node at(5.7,1){$C$};\node at(7,-.3){$C$};
+\draw[->](6.5,.5)--(7.2,1.2)node[above]{$C$ 增大};
+\draw[->](6.5,.5)--(5.8,-.2)node[below]{$C$ 减小};
+\draw[curve,domain=.4:2.5]plot({12+\x},{1/\x});
+\draw(11.8,2.2)--(14.3,-.3);\node[pt]at(13,1){};
+\end{tikzpicture}\end{center}
+$x+y=C$.\qquad 例： $xy=1$. Find $x+y$ min $(x>0,y>0)$.\quad $C=2$.
+% Source p. 16
+\begin{center}\begin{tikzpicture}[scale=.72]
+\foreach \a in {0,9}\draw(\a-3,0)--(\a+3,0)(\a,-2)--(\a,3);
+\fill[pattern=north east lines,pattern color=red](-2,3)--(3,3)--(3,-.333)--cycle;
+\fill[pattern=vertical lines,pattern color=gray](-2,3)--(3,-.333)--(3,-2)--(-2,-2)--cycle;
+\draw[curve](-2,3)--(3,-.333)node[right]{$2x+3y=5$};
+\node[fill=white]at(1.5,2){$2x+3y>5$};\node[fill=white]at(0,-1){$2x+3y<5$};
+\draw[curve](7,-2)--(12,3);
+\fill[pattern=horizontal lines,pattern color=ink](7,-2)--(12,3)--(12,-2)--cycle;\node[fill=white]at(11,-1){$x>y$};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 17
+\question
+Find the area enclosed by the graph of $|x|+|y|=1$.
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\frac12$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}1
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}2
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}4
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$\frac12\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$\sqrt2$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}$2\sqrt2$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[scale=.8]
+\draw[->](-2,0)--(2,0)node[right]{$x$};\draw[->](0,-2)--(0,2)node[above]{$y$};
+\draw[curve](0,1.5)node[left]{1}--node[above right]{$\sqrt2$}(1.5,0)node[below]{1}--(0,-1.5)node[left]{$-1$}--(-1.5,0)node[below]{$-1$}--cycle;
+\node at(5,1){对称性 (symmetry)\quad $x>0,\ y>0$};
+\end{tikzpicture}\end{center}
+% Source p. 18
+\question
+A circle $C_n$ is defined by $x^2+y^2=2n(x+y)$ where $n$ is a positive integer.
+
+$C_1$ and $C_2$ are drawn and the area between them is shaded.
+
+Next, $C_3$ and $C_4$ are drawn and the area between them is shaded.
+
+This is shown in the diagram.
+\begin{center}\begin{tikzpicture}[scale=.39]
+\draw[dashed,gray](5,5)circle(7.071);
+\foreach \n/\c in {4/gray!50,3/white,2/gray!50,1/white}\draw[fill=\c](\n,\n)circle({sqrt(2)*\n});
+\draw[->](-3,0)--(12,0)node[right]{$x$};\draw[->](0,-3)--(0,12)node[above]{$y$};
+\draw[red,->](-5,8)node[left]{$4n+2,\ n=3$}--(2,9);
+\draw[red,->](-5,4)node[left]{$4n+2,\ n=1$}--(2,4);
+\node at(6,-3){[diagram not to scale]};
+\end{tikzpicture}\end{center}
+This process continues until 100 circles have been drawn.
+
+What is the total shaded area?
+\begin{multicols}{3}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$100\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$500\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$2500\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$5050\pi$
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}$10100\pi$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$40400\pi$
+\end{multicols}
+
+\[(x-n)^2+(y-n)^2=2n^2,\quad\text{圆心 (centre) }(n,n),\quad r^2=2n^2\]
+第 $k$ 处阴影，$k=1,\ldots,50$。
+\[r_2^2-r_1^2=2(2k)^2-2(2k-1)^2=2(n+1)^2-2n^2=4n+2\]
+\[n\text{ 为奇数}\quad (4\cdot1+2)+(4\cdot3+2)+\cdots+(4n+2),\quad n=99\]
+\[=4(1+3+7+\cdots+99)+2\times50=4\cdot\frac{100}2\cdot50+2\times50\]
+\end{document}

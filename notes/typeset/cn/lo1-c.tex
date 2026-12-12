@@ -1,0 +1,261 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries 逻辑 (Logic) 1}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\question
+The diagram shows the graph of $y=f(x)$.
+\begin{center}\begin{tikzpicture}[scale=1.7]
+\draw[->](0,0)--(5.2,0)node[right]{$x$};\draw[->](0,0)--(0,1.5)node[above]{$y$};
+\draw(0,0)--(1,1)--(2,0)--(3,1)--(4,0)--(5,1);
+\foreach \i in {0,...,4}\node[below]at(\i,0){$\i$};
+\draw[curve](0,1)node[left]{1}--(1,1)--(1,0)--(.5,1)--(0,0)--(.25,1)--(.5,0)--(.75,1)--(1,0);
+\node at(5.7,.5){5 \yes};
+\end{tikzpicture}\end{center}
+The graph consists of alternating straight-line segments of gradient 1 and $-1$ and continues in this way for all values of $x$.
+
+The function $g$ is defined as
+\[g(x)=\sum_{r=1}^{10}f(2^{r-1}x)\]
+Find the value of $\displaystyle\int_0^1 g(x)\dd x$.
+% The printed excerpt stops at the top of the answer choices.
+\[\int_0^1 f(2^{r-1}x)\dd x=\frac12,\quad\text{图像 (graph)}\quad\frac12\times1^2=\frac12\]
+\[\int_0^1 f(2^{r-1}x)\dd x,\quad2^{r-1}x=u,\qquad f(x)=x\quad\text{当 }0<x<1\]
+\[\text{有限和 (finite sum)}\quad\sum_{r=1}^{10}\int=\int\sum^{10}\ \checkmark\quad\text{无穷和 (infinite sum)}\quad\sum^\infty\int=\int\sum^\infty\ ?\ \text{在 STEP 中 }\checkmark\]
+% Source p. 2
+\topic{逻辑 (logic)}
+命题 (statement) \quad 真 (true) / 假 (false)
+
+排中律 (law of excluded middle) \quad 命题要么为真，要么为假。
+
+不能既为真又为假。也不能既不为真又不为假。
+
+例如，$5>3$ 为真，$3=2$ 为假。\qquad 猜想 (conjecture) \yes\ 真值未知。
+
+反例 (counterexample) \quad P：这句话是假的。
+% Source p. 3
+\topic{逻辑运算符 (logical operators)}
+真 (true) \quad T \yes\ 1 \qquad 假 (false) \quad F \no\ 0
+
+命题 $A,B$。 \quad 非 $A$ (not $A$) 为 $\neg A$，$A$ 或 $B$（相容或，inclusive or）为 $A\vee B$，$A$ 且 $B$ (and) 为 $A\wedge B$。
+\[\begin{array}{cc|ccc}A&B&\neg A&A\vee B&A\wedge B\\\hline0&0&1&0&0\\0&1&1&1&0\\1&0&0&1&0\\1&1&0&1&1\end{array}\]
+\newpage
+% Source p. 4–5
+\topic{蕴含 (implication)}
+$A$ 蕴含 $B$ ($A$ implies $B$)，记作 $A\Rightarrow B$。等价表述为 $B$ if $A$，$A$ only if $B$，if $A$ then $B$（若 $A$，则 $B$）。
+\[\begin{array}{cc|c}A&B&A\Rightarrow B\\\hline0&0&\note{1}\\0&1&\note{1}\\1&0&0\\1&1&1\end{array}\qquad\text{当 }A\ \times,\quad A\Rightarrow B\text{ 永远 }\checkmark\]
+例如 $A:x>2$，$B:x>0$。\quad $A\Rightarrow B$ 表示若 $A$，则 $B$。
+
+$A$ 是充分条件 (sufficient condition)。相关表述有 sufficiently 和 suffices。
+
+$B$ 是必要条件 (necessary condition)。相关表述有 necessarily。
+% Source p. 6
+\topic{逆命题 (converse) \quad $B\Rightarrow A$}
+$A\Rightarrow B$。\quad 逆命题$^2=$ 原命题 (original statement)。逆命题与原命题的真假无必然联系。
+\[x=2\Rightarrow x+1=3,\quad x+1=3\Rightarrow x=2\quad\checkmark\]
+\[x=2\Rightarrow x^2=4,\quad x^2=4\nRightarrow x=2\quad\times\]
+\topic{否命题 (inverse) \quad $\neg A\Rightarrow\neg B$}
+否命题$^2=$ 原命题。否命题与原命题的真假无必然联系。 \yes\quad\no
+% Source p. 7
+\topic{逆否命题 (contrapositive) \quad 取逆 $+$ 取否}
+\[\neg B\Rightarrow\neg A\]
+\[\begin{array}{cc|cc|cc}A&B&\neg A&\neg B&A\Rightarrow B&\neg B\Rightarrow\neg A\\\hline0&0&1&1&1&1\\0&1&1&0&1&1\\1&0&0&1&0&0\\1&1&0&0&1&1\end{array}\]
+$A\Rightarrow B$ 与 $\neg B\Rightarrow\neg A$ 等价 (equivalent)。
+% Source p. 8
+\question
+A straight line $L$ passes through $(1,2)$.
+
+Let P be the statement
+
+\begin{quote}\textbf{if} the $y$-intercept of $L$ is negative, \textbf{then} the $x$-intercept of $L$ is positive.\end{quote}
+Which of the following statements \textbf{must} be true?
+
+I\quad P \yes\qquad II\quad the converse of P \no\qquad III\quad the contrapositive of P
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only \no
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and III only \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}[scale=.65]
+\draw(-2,0)--(4,0)(0,-2)--(0,2);\draw[curve](-.5,-1.5)--(3,2);
+\node at(6,0){I 与 III 等价};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 9
+\[ (A\Rightarrow B)\wedge(B\Rightarrow A)\]
+$A,B$ 同真或同假。 \qquad $A\Rightarrow B$ \yes\quad $\neg A\Rightarrow\neg B$（$B\Rightarrow A$ 的逆否命题）。
+
+$A,B$ 等价。 \quad $A\ \underbrace{\text{if}}_{\Leftarrow}$ and $\underbrace{\text{only if}}_{\Rightarrow} B$，即 $A$ 当且仅当 $B$，记作 $A\iff B$。
+\[\begin{array}{l|ll}A\text{ 是充要条件 (necessary and sufficient)}&A\iff B\\\text{必要不充分 (necessary but not sufficient)}&B\Rightarrow A&A\nRightarrow B\\\text{充分不必要 (sufficient but not necessary)}&A\Rightarrow B&B\nRightarrow A\\\text{既非必要也非充分 (neither necessary nor sufficient)}&A\nRightarrow B&B\nRightarrow A\end{array}\]
+技巧：先把条件 (condition)、if 和 only if 改写成 $\Rightarrow$ 的形式。
+% Source p. 10
+\question
+A list consists of $n$ integers.
+
+Consider the following statements:
+
+P:\quad $n$ is odd.
+
+Q:\quad The median of the list is one of the numbers in the list.
+
+Which one of the following is true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}P is necessary and sufficient for Q.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}P is necessary but not sufficient for Q.
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}P is sufficient but not necessary for Q.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}P is not necessary and not sufficient for Q.
+
+$Q\nRightarrow P,\quad P\Rightarrow Q$ \yes。\qquad 题干命题与选项命题，要分清 $Q\Rightarrow C,\ C\Rightarrow Q$.
+\question
+$PQRS$ is a quadrilateral, labelled anticlockwise.
+
+Which one of the following is a \underline{necessary} but \underline{not sufficient} condition for $PQRS$ to be a parallelogram?
+\begin{multicols}{2}
+\par\hangindent=2em\makebox[2em][l]{\ans{A}}$PQ=SR$ and $PS$ is parallel to $QR$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$PQ=SR$ and $PQ$ is parallel to $SR$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}$PQ=QR=SR=PS$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$PR=QS$
+\end{multicols}
+
+\begin{center}\begin{tikzpicture}
+\draw[curve](0,0)node[left]{$P$}--(2,0)node[right]{$Q$}--(3,1)node[right]{$R$}--(1,1)node[left]{$S$}--cycle;
+\node at(5,.5){$\Downarrow\quad\cancel{\Uparrow}$};
+\end{tikzpicture}\end{center}
+% Source p. 11
+\topic{量词 (quantifiers)}
+存在量词 (existential quantifier) $\exists$：存在某个，至少有一个 (there exists, for some, for at least one)。\par 全称量词 (universal quantifier) $\forall$：对所有、每个、任意 (for all, for every, for any)。
+
+例如，存在实数 (real number) $x$ 使得 $x+1=2$。\qquad 对所有实数 $x$，都有 $x^2\ge0$。
+
+量词的组合顺序 (order of quantifiers)
+
+对任意实数 $x$，存在整数 (integer) $y$，使得 (such that, s.t.) $y>x$ \yes。
+
+$\exists\,y$ 为整数，$\forall\,x$ 为实数，使得 $y>x$ \no。
+\newpage
+% Source p. 12
+\question
+Which of the following statements is/are true?
+
+I\quad \no\ \textbf{For all} real numbers $x$ and \textbf{for all} positive integers $n$, $x<n$
+
+II\quad \textbf{For all} real numbers $x$, \textbf{there exists} a positive integer $n$ such that $x<n$ \yes
+
+III\quad \yes\ \textbf{There exists} a real number $x$ such that \textbf{for all} positive integers $n$, $x<n$\quad $x=-1$
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\ans{G}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+% Source p. 13
+\topic{命题的否定 (negation of statements)}
+例：
+\[\neg(x>1\vee y>2)=x\le1\wedge y\le2\qquad\neg(x>1\wedge y>2)=x\le1\vee y\le2\]
+\begin{center}\begin{tikzpicture}[scale=.83]
+\foreach \a in {0,9}{
+\begin{scope}[xshift=\a cm]
+\ifnum\a=0
+\fill[pattern=north east lines,pattern color=ink](-2,-2)rectangle(3,3);
+\fill[white](-2,-2)rectangle(1,2);
+\fill[pattern=north east lines,pattern color=red](-2,-2)rectangle(1,2);
+\else
+\fill[pattern=north east lines,pattern color=red](-2,-2)rectangle(3,3);
+\fill[white](1,2)rectangle(3,3);
+\fill[pattern=north east lines,pattern color=ink](1,2)rectangle(3,3);
+\fi
+\draw(-2,0)--(3,0)(0,-2)--(0,3);\draw[ink](-2,2)--(3,2)(1,-2)--(1,3);
+\end{scope}}
+\end{tikzpicture}\end{center}
+德摩根律 (De Morgan's law)
+\[\begin{cases}\neg(A\wedge B)=(\neg A)\vee(\neg B)\\\neg(A\vee B)=(\neg A)\wedge(\neg B)\end{cases}\]
+% Source p. 14
+\[\begin{array}{ll}A:\ \forall x>0,\ f(x)>0&\neg A:\ \exists x>0,\ f(x)\le0\\B:\ \exists x>0,\ f(x)>0&\neg B:\ \forall x>0,\ f(x)\le0\end{array}\]
+\[\begin{cases}\neg(\forall x,P)=\exists x,\neg P\\\neg(\exists x,P)=\forall x,\neg P\end{cases}\]
+\newpage
+% Source p. 15
+\question
+Consider the following statement:
+
+For any positive integer $N$ there is a positive integer $K$ such that $N(Km+1)-1$ is \underline{not} prime for \underline{any} positive integer $m$.
+
+Which one of the following is the negation of this statement?
+\[Q:\forall N\ \exists K\ \forall m\ \neg P,\qquad P:\ \ldots\text{ 是素数 (prime)},\qquad\neg Q:\exists N\ \forall K\ \exists m\ P\]
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}For any positive integer $N$ there is a positive integer $K$ such that there is a positive integer $m$ for which $N(Km+1)-1$ is prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}For any positive integer $N$ there is a positive integer $K$ such that there is a positive integer $m$ for which $N(Km+1)-1$ is not prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}For any positive integer $N$ there is a positive integer $K$ such that for any positive integer $m$, $N(Km+1)-1$ is not prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}For any positive integer $N$, any positive integer $K$ and any positive integer $m$, $N(Km+1)-1$ is not prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}There is a positive integer $N$ such that for any positive integer $K$ there is a positive integer $m$ for which $N(Km+1)-1$ is not prime.
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}There is a positive integer $N$ such that for any positive integer $K$ there is a positive integer $m$ for which $N(Km+1)-1$ is prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}There is a positive integer $N$ such that for any positive integer $K$ and any positive integer $m$, $N(Km+1)-1$ is prime.
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}There is a positive integer $N$ and a positive integer $K$ for which there is no positive integer $m$ for which $N(Km+1)-1$ is prime.
+
+\newpage
+% Source p. 16
+\topic{定义 (definition)}
+\underline{若}三角形有一个 $90^\circ$ 的角，就称其为直角三角形 (right triangle)。定义中的 if 表示当且仅当 (if and only if)。
+\question
+A set $S$ of whole numbers is called \emph{stapled} \textbf{if and only if} for every whole number $a$ which is in $S$ there exists a prime factor of $a$ which divides at least one other number in $S$.
+
+Let $T$ be a set of whole numbers. Which of the following is true \textbf{if and only if} $T$ is not stapled?
+\[\neg(\forall a\ \exists p\ \exists q\in S,\ p\mid q)\qquad\exists a\ \forall p\ \forall q\ p\nmid q\ \to\ \exists a\ \forall p\ \neg(\exists q,\ p\mid q)\]
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}For every number $a$ which is in $T$, there is no prime factor of $a$ which divides every other number in $T$. $\forall a\ \forall p\ \neg(\forall q,\ p\mid q)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}For every number $a$ which is in $T$, there is no prime factor of $a$ which divides at least one other number in $T$. $\forall a\ \forall p\ \neg(\exists q,\ p\mid q)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}For every number $a$ which is in $T$, there is a prime factor of $a$ which does not divide any other number in $T$. $\forall a\ \exists p\ \forall q\ p\nmid q$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}For every number $a$ which is in $T$, there is a prime factor of $a$ which does not divide at least one other number in $T$. $\forall a\ \exists p\ \exists q\ p\nmid q$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}There exists a number $a$ which is in $T$ such that there is no prime factor of $a$ which divides every other number in $T$. $\exists a\ \forall p\ \neg(\forall q,\ p\mid q)$
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}There exists a number $a$ which is in $T$ such that \underline{there is no} prime factor of $a$ which divides at least one other number in $T$. $\exists a\ \forall p\ \neg(\exists q,\ p\mid q)$
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}There exists a number $a$ which is in $T$ such that there is a prime factor of $a$ which does not divide any other number in $T$. $\exists a\ \exists p\ \forall q\ p\nmid q$
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}There exists a number $a$ which is in $T$ such that there is a prime factor of $a$ which does not divide at least one other number in $T$. $\exists a\ \exists p\ \exists q\ p\nmid q$
+
+不存在 (there is no) $\to$ 对所有对象都不成立 (for all, not) $\ \forall\neg(\ldots)$。
+% Source p. 17
+\topic{新概念 $\to$ 听话，尽量用上}
+\question
+A positive integer is called a \emph{squaresum} \textbf{if and only if} it can be written as the sum of the squares of two integers.
+For example, 61 and 9 are both squaresums since $61=5^2+6^2$ and $\underline{9=3^2+0^2}$.
+
+A prime number is called \emph{awkward} \textbf{if and only if} it has a remainder of 3 when divided by 4.
+For example, 23 is awkward since $23=5\times4+3$.
+
+A (true) theorem due to Fermat states that:
+\begin{quote}A positive integer is a squaresum \textbf{if and only if} each of its \underline{awkward prime factors} occurs to an \underline{even power} in its prime factorisation.\end{quote}
+It follows that $5\times23^2$ is a squaresum, since 23 occurs to the power 2, but $5\times23^3$ is not, since 23 occurs to the power 3.
+
+Which one of the following statements is \textbf{not} true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}Every square number is a squaresum. \yes
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}If $N$ and $M$ are squaresums, then so is $NM$. \yes\quad 偶数指数 (even power) $+$ 偶数指数 $=$ 偶数
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}If $\overset{9}{NM}$ is a squaresum, then $\overset3N$ and $\overset3M$ are squaresums. \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}If $N$ is not a squaresum, then $kN$ is a squaresum for some number $k$ which is a product of awkward primes. \yes\quad 奇数 (odd) $+1=$ 偶数 (even)
+
+\end{document}

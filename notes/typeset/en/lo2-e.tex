@@ -1,0 +1,410 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools,booktabs,multicol,cancel,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,patterns,angles,quotes,decorations.pathreplacing,shapes.symbols}
+\definecolor{ink}{HTML}{174F90}
+\definecolor{mark}{HTML}{AC3426}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\color{ink}\sffamily\bfseries Logic 2}
+\fancyhead[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\jot}{5pt}\setlength{\multicolsep}{4pt}
+\raggedbottom\allowdisplaybreaks\emergencystretch=2em
+\newcommand{\topic}[1]{\par\medskip{\color{ink}\large\bfseries #1}\par\nopagebreak}
+\newcommand{\question}{\par\medskip{\color{ink}\hrule height .55pt}\smallskip\nopagebreak}
+\newcommand{\ans}[1]{\tikz[baseline=(a.base)]\node[draw=mark,circle,inner sep=1pt,text=mark](a){\bfseries #1};}
+\newcommand{\note}[1]{{\color{mark}#1}}
+\newcommand{\yes}{\ensuremath{\checkmark}}
+\newcommand{\no}{\ensuremath{\times}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\tikzset{every picture/.style={line cap=round,line join=round,>=Stealth,font=\small},curve/.style={thick,ink},axis/.style={->,thin},pt/.style={circle,fill=mark,inner sep=1.5pt}}
+\begin{document}
+% Source p. 1
+\question
+$x$ is a real number and $f$ is a function.
+
+Given that \textbf{exactly one} of the following statements is true, which one is it?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$x\ge0$ only if $f(x)<0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}$x<0$ if $f(x)\ge0$
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}$x\ge0$ only if $f(x)\ge0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}$f(x)<0$ if $x<0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}$f(x)\ge0$ only if $x\ge0$
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}$f(x)\ge0$ if and only if $x<0$
+
+A, B contrapositive. D, E cp. F $\Rightarrow$ B.
+
+Relationships \quad 1. Contradiction $\begin{array}{c|ccc}A&\checkmark&\times&\times\\B&\times&\checkmark&\times\end{array}$ \quad 2. Equivalent (contrapositive) \quad 3. One statement $\Rightarrow$ another.
+% Source p. 2
+\topic{Proof}
+Deductive proof (direct) \quad e.g. $x^2\ge2x-1$ for all real $x$.
+
+Pf. $x^2-2x+1=(x-1)^2\ge0$.\quad $\square$
+
+Proof by cases \quad e.g. $x,y$ int. Show $x+y$ is even if $x,y$ have the same parity.
+\[\begin{array}{lll}\text{Case 1}&x=2m,\ y=2n&x+y=2(m+n)\\\text{Case 2}&x=2m+1,\ y=2n+1&x+y=2(m+n+1)\end{array}\quad\square\]
+Use mutually exclusive and exhaustive cases.
+% Source p. 3
+\topic{Proof by contradiction \quad $\neg(\neg P)=P$}
+e.g. $\sqrt2$ is irrational. Pf. Assume $\sqrt2$ rational.
+\[\sqrt2=\frac ab,\quad a,b\text{ coprime},\quad 2=\frac{a^2}{b^2}\iff a^2=2b^2\]
+\[2\mid a^2\Rightarrow2\mid a,\quad a=2n\qquad\text{contrapositive}\quad2\nmid a\Rightarrow2\nmid a^2\]
+\[(2m+1)^2=4m^2+4m+1,\quad4n^2=2b^2,\quad2n^2=b^2\]
+\[2\mid b^2\Rightarrow2\mid b,\quad a,b\text{ not coprime}\quad\times\]
+Contradiction with: 1. laws, theorems, facts. 2. self, assumption.
+% Source p. 4
+e.g. Show complex numbers have no order. Pf. Assume yes. $i>0$ or $i<0$.
+\[\text{If }i>0\Rightarrow i^2>0\cdot i=0,\quad-1>0\quad\times\]
+\[\text{If }i<0\Rightarrow i^2>0\cdot i=0,\quad-1>0\quad\times\]
+\newpage
+% Source p. 5
+\topic{1. Ordering the steps of a proof}
+\question
+The four real numbers $a,b,c$ and $d$ are all greater than 1.
+
+Suppose that they satisfy the equation $\log_c d=(\log_a b)^2$.
+
+Use some of the lines given to construct a proof that, in this case, it follows that
+\[(*)\quad\log_b d=(\log_a b)(\log_a c).\]
+(1) Let $x=\log_a b$ and $y=\log_a c$.
+\[\begin{array}{lll}(2)\ d=(c^x)^2&(3)\ d=c^{(x^2)}&(4)\ d=b^{xy}\\(5)\ d=(a^y)^{(x^2)}&(6)\ d=((a^y)^x)^2&(7)\ d=(a^x)^{xy}\\(8)\ d=a^{(y^{2x})}&(9)\ d=a^{(x^2y)}\end{array}\]
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}(1). Then (2), so (6), so (8), so (7), and therefore (4), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}(1). Then (2), so (7), so (8), so (6), and therefore (4), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}(1). Then (3), so (5), so (9), so (7), and therefore (4), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}(1). Then (3), so (7), so (9), so (5), and therefore (4), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}(1). Then (4), so (5), so (9), so (7), and therefore (3), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}(1). Then (4), so (6), so (8), so (7), and therefore (2), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}(1). Then (4), so (7), so (8), so (6), and therefore (2), hence $(*)$ as required.
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}(1). Then (4), so (7), so (9), so (5), and therefore (3), hence $(*)$ as required.
+
+Order: first step (3), last step (4). $(3)\Rightarrow(5)$, $c=a^y$. 
+\[x=\log_a b,\ y=\log_a c\ (1),\quad d=c^{x^2}\ (3)=(a^y)^{x^2}\ (5)=a^{x^2y}\ (9)=(a^x)^{xy}\ (7)=b^{xy}\ (4)\]
+$\log_b d=xy$ \yes.\quad Tips: 1. Check the first and last steps to eliminate options. 2. Prove it yourself.
+% Source p. 6
+\topic{2. Disproving a statement by counterexample}
+To disprove $A\Rightarrow B$, find $A$ \yes\quad $B$ \no.
+\question
+Consider the following statement about the positive integer $n$
+\[\text{if }\underbrace{n\text{ is prime}}_A,\ \text{then }\underbrace{n^2+2\text{ is not prime}}_B\]
+Which of the following is a \textbf{counterexample} to this statement?
+\[\mathrm{I}\ n=2\quad A\checkmark\ B\checkmark\qquad\text{\ans{II}}\ n=3\quad A\checkmark\ B\times\qquad\mathrm{III}\ n=4\quad A\times\]
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+\newpage
+% Source p. 7
+\question
+Consider the following claim about positive integers $a,b$ and $c$:
+\[\text{if }\underbrace{a\text{ is a factor of }bc}_A,\ \text{then }\underbrace{a\text{ is a factor of }b\text{ or }a\text{ is a factor of }c}_B\]
+Which of the following provide(s) a \textbf{counterexample} to this claim?
+\[\begin{array}{clll}\mathrm I&a=5,b=10,c=20&A\checkmark&B\checkmark\\\mathrm{II}&a=8,b=4,c=4&A\checkmark&B\times\\\mathrm{III}&a=6,b=7,c=12&A\checkmark&B\checkmark\end{array}\qquad\begin{array}{cc|c}X&Y&X\text{ or }Y\\\checkmark&\checkmark&\checkmark\\\checkmark&\times&\checkmark\\\times&\checkmark&\checkmark\\\times&\times&\times\end{array}\quad\text{also }\checkmark\]
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+% Source p. 8
+\question
+Consider the following statement:
+
+A car journey consists of two parts.
+In the first part, the average speed is $u$ km/h.
+In the second part, the average speed is $v$ km/h.
+Hence the average speed for the whole journey is $\frac12(u+v)$ km/h.
+
+Which of the following examples of car journeys provide(s) a \textbf{counterexample} to the statement?
+
+ I\quad In the first part of the journey, the car travels at a constant speed of 50 km/h for 100 km. In the second part of the journey, the car travels at a constant speed of 40 km/h for 100 km. \yes
+
+ II\quad In the first part of the journey, the car travels at a constant speed of 50 km/h for one hour. In the second part of the journey, the car travels at a constant speed of 40 km/h for one hour. \no
+
+ III\quad In the first part of the journey, the car travels at a constant speed of 50 km/h for 80 km. In the second part of the journey, the car travels at a constant speed of 40 km/h for 100 km. \yes
+\begin{multicols}{4}
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}none of them
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}I only
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}II only
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}I and II only
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}I and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}II and III only
+\par\hangindent=2em\makebox[2em][l]{\textbf{H}}I, II and III
+\end{multicols}
+
+Identify $A,B$.\quad $A$ \yes, $B$ \no.\quad $u=50,\ v=40,\ 45$.
+\[\mathrm I\quad\frac{200}{100/50+100/40}=\frac{200}{4.5}\qquad\mathrm{II}\quad\frac{50+40}2\ \checkmark\qquad\mathrm{III}\quad\frac{80+100}{80/50+100/40}\ne45\]
+% Source p. 9
+\question
+For which one of the following statements can the fact that $12^2+16^2=20^2$ be used to produce a \textbf{counterexample}?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}If $a,b$ and $c$ are positive integers which satisfy the equation $a^2+b^2=c^2$, and the three numbers have no \underline{common divisor}, then two of them are odd and the other is even.
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}The equation $a^4+b^2=c^2$ has no solutions for which $a,b$ and $c$ are positive integers.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The equation $a^4+b^4=c^4$ has no solutions for which $a,b$ and $c$ are positive integers. \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}If $a,b$ and $c$ are positive integers which satisfy the equation $a^2+b^2=c^2$, then one is the arithmetic mean of the other two.
+
+$4^4+12^2=20^2$.\quad Statement is true, NO counterexample.
+
+A: Cannot all even (3). 1 even? \yes\ (1 even, 2 odd $\to$ A). 2 even? \no\ 0 even? \no
+\newpage
+% Source p. 10
+\topic{3. Find errors}
+An error is likely, though the argument may be correct. False conclusion $\to$ an error. True conclusion $\to$ an error is still possible.
+\topic{Common errors}
+1. Divide by 0 both sides.
+\[(x+1)(x-1)=2(x+1)\Rightarrow x-1=2,\quad x=3\quad\times\qquad x+1=0?\quad x=-1\]
+2. Range, domain \quad $\sqrt{\ge0}\ge0,\quad-1\le\sin\le1,\quad -1\le\cos\le1$.
+% Source p. 11–12
+e.g. $\sqrt x=x-6$, $4-6<0$ \no.
+\[x=x^2-12x+36,\quad (x-4)(x-9)=0,\quad x=4\ \times\text{ or }x=9\ \checkmark\]
+3. Type error \quad real $\leftrightarrow$ integer.
+\[m,n\text{ integers},\quad mn=1\Rightarrow (m,n)=(1,1)\text{ or }(-1,-1)\quad\checkmark\]
+\[x,y\text{ reals},\quad xy=1\Rightarrow(x,y)=(1,1)\text{ or }(-1,-1)\quad\times\]
+e.g. $x^2+x+1$ always prime. \quad $x=4$, \underline{21}.
+\[f(x)=x^2+x+1,\quad\Delta=1^2-4<0\]
+$\therefore$ no real solutions. $\therefore$ can't be written as $(x-\alpha)(x-\beta)$ $\nRightarrow$ is prime.
+
+4. Necessary and sufficient conditions reversed. To show $A\Rightarrow B$, prove $B\Rightarrow A$ \no.
+
+Tips: 1. Check whether the conclusion is false. 2. $\ldots\ \cancel{\Downarrow}\ \ldots$ select the invalid step.
+\newpage
+% Source p. 13
+\question
+Consider the following claim:
+
+The difference between two consecutive positive cube numbers \underline{is always prime}. \no
+
+Here is an attempted proof of this claim:
+
+I\quad $(x+1)^3=x^3+3x^2+3x+1$
+
+II\quad Taking $x$ to be a positive integer, the difference between two consecutive cube numbers can be expressed as $(x+1)^3-x^3=3x^2+3x+1$
+
+III\quad It is impossible to factorise $3x^2+3x+1$ into two linear factors with integer coefficients because its discriminant is negative.
+
+\ans{IV}\quad Therefore for every positive integer value of $x$ the integer $3x^2+3x+1$ cannot be factorised.
+
+V\quad Hence, the difference between two consecutive cube numbers will always be prime.
+
+Which of the following best describes this proof?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The proof is completely correct, and the claim is true.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The proof is completely correct, but there are counterexamples to the claim.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The proof is wrong, and the first error occurs on line I.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The proof is wrong, and the first error occurs on line II.
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}The proof is wrong, and the first error occurs on line III.
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}The proof is wrong, and the first error occurs on line IV.
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}The proof is wrong, and the first error occurs on line V.
+
+% Source p. 14
+\question
+On which line is the first error in the following argument?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}$\sin^2 x+\cos^2 x=1$ for all values of $x$.
+\par\hangindent=2em\makebox[2em][l]{\ans{B}}Therefore $\cos x=\sqrt{1-\sin^2 x}$ \underline{for all values of $x$}. \no
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}Hence $1+\cos x=1+\sqrt{1-\sin^2 x}$ for all values of $x$.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}Thus $(1+\cos x)^2=(1+\sqrt{1-\sin^2 x})^2$ for all values of $x$.
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}Substituting $x=\pi$ gives $0=4$.
+
+\[x^2=1\nRightarrow x=1,\qquad x^2=1\Leftarrow x=1\]
+\newpage
+% Source p. 15
+\question
+A student makes the following claim:
+
+For all integers $n$, the expression $4\left(\frac{9n+1}2-\frac{3n-1}2\right)$ is divisible by 3.
+
+Here is the student's argument:
+\[
+  \begin{aligned}
+    4\left(\frac{9n+1}2-\frac{3n-1}2\right)&=2\left(2\left(\frac{9n+1}2-\frac{3n\note{-}1}2\right)\right)&&\text{(I)}\\
+    &=2(9n+1-3n\note{-}1)&&\text{(II)}\\
+    &=2(6n)&&\text{(III)}\\
+    &=12n&&\text{(IV)}\\
+    &=3(4n)&&\text{(V)}\\
+    &\text{which is always a multiple of 3.}&&\text{(VI)}
+  \end{aligned}
+\]
+So the expression $4\left(\frac{9n+1}2-\frac{3n-1}2\right)$ is always divisible by 3.
+
+Which one of the following is true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The argument is correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The argument is incorrect, and the first error occurs on line (I).
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}The argument is incorrect, and the first error occurs on line (II).
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The argument is incorrect, and the first error occurs on line (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}The argument is incorrect, and the first error occurs on line (IV).
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}The argument is incorrect, and the first error occurs on line (V).
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}The argument is incorrect, and the first error occurs on line (VI).
+
+% Source p. 16
+\question
+A student attempts to solve the following problem, where $a$ and $b$ are non-zero real numbers:
+
+Show that \textbf{if} $a^2-4b^3\ge0$ \textbf{then} there exist real numbers $x$ and $y$ such that $a=xy(x+y)$ and $b=xy$.
+
+Consider the following attempt:
+\[
+  \begin{aligned}
+    (x-y)^2&\ge0&&\text{(I)}\\
+    \text{so}\quad x^2+y^2-2xy&\ge0&&\text{(II)}\\
+    \text{so}\quad (x+y)^2-4xy&\ge0&&\text{(III)}\\
+    \text{so}\quad x^2y^2(x+y)^2-4x^3y^3&\ge0&&\text{(IV)}\\
+    \text{so}\quad a^2-4b^3&\ge0&&\text{(V)}
+  \end{aligned}
+\]
+Converse: the implication is reversed. (IV) $\to$ (V) \no\quad $\Uparrow$ ?
+
+Which of the following best describes this attempt?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}It is completely correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}It is incorrect, but it would be correct if written in the reverse order. \no
+\par\hangindent=2em\makebox[2em][l]{\ans{C}}It is incorrect, but the student has correctly proved the converse.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}It is incorrect because there is an error in line (II).
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}It is incorrect because there is an error in line (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}It is incorrect because there is an error in line (IV).
+
+\newpage
+% Source p. 17
+\question
+A student attempts to solve the equation
+\[\cos x+\sin x\tan x=2\sin x-1\]
+in the range $0\le x\le2\pi$.
+
+The student's attempt is as follows:
+\[
+  \begin{aligned}
+    \cos x+\sin x\tan x&=2\sin x-1\\
+    \text{So}\quad\cos x-\sin x+\sin x\tan x-\sin x&=-1&&\text{(I)}\\
+    \text{So}\quad(\sin x-\cos x)(\tan x-1)&=-1&&\text{(II)}\\
+    \text{So}\quad\sin x-\cos x&=-1\text{ or }\tan x-1=-1&&\text{(III)}\ \note{\times}\\
+    \text{So}\quad(\sin x-\cos x)^2&=1\text{ or }\tan x=0&&\text{(IV)}\\
+    \text{So}\quad2\sin x\cos x&=0\text{ or }\tan x=0&&\text{(V)}\\
+    \text{So}\quad x&=0,\tfrac\pi2,\pi,\tfrac{3\pi}2,2\pi&&\text{(VI)}
+  \end{aligned}
+\]
+Which of the following best describes this attempt?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}It is completely correct
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}It is incorrect, and the first error occurs on line (I)
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}It is incorrect, and the first error occurs on line (II)
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}It is incorrect, and the first error occurs on line (III)
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}It is incorrect, and the first error is that extra solutions were introduced on line (IV)
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}It is incorrect, and the first error is that extra solutions were introduced on line (V)
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}It is incorrect, and the first error is not eliminating the values where $\tan x$ is undefined on line (VI)
+
+% Source p. 18
+\question
+A student is asked to prove whether the following statement $(*)$ is true or false:
+\[(*)\quad\text{For all real numbers }a\text{ and }b,\ |a+b|<|a|+|b|\]
+The student's proof is as follows:
+
+Statement $(*)$ is \textbf{false}. A counterexample is $a=3,b=4$, as $|3+4|=7$ and $|3|+|4|=7$, but $7<7$ is false.
+
+Which of the following best describes the student's proof?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The statement $(*)$ is true, and the student's proof is not correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The statement $(*)$ is false, but the student's proof is not correct: the counterexample is not valid.
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The statement $(*)$ is false, but the student's proof is not correct: the student needs to give \emph{all} the values of $a$ and $b$ where $\lvert a+b\rvert<\lvert a\rvert+\lvert b\rvert$ is false.
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The statement $(*)$ is false, but the student's proof is not correct: the student should have instead stated that for all real numbers $a$ and $b$, $\lvert a+b\rvert\le\lvert a\rvert+\lvert b\rvert$.
+\par\hangindent=2em\makebox[2em][l]{\ans{E}}The statement $(*)$ is false, and the student's proof is fully correct.
+
+\begin{center}\begin{tikzpicture}[scale=.78]
+\draw[curve](0,0)--node[above]{$|a|$}(2,1.7)node[above]{$a$}--node[right]{$|a-b|$}(2.6,0)node[right]{$b$}--node[below]{$|b|$}cycle;
+\node[align=left]at(9,1){Triangle inequality\quad $|a+b|\le|a|+|b|$\\$|a-b|\le|a|+|b|$};
+\end{tikzpicture}\end{center}
+\newpage
+% Source p. 19
+\question
+The following is an attempted proof of the conjecture:
+\[\text{if }\tan\theta>0,\ \text{then }\sin\theta+\cos\theta>1.\]
+Suppose $\tan\theta>0$, so in particular $\cos\theta\ne0$.
+
+Since $\tan\theta=\frac{\sin\theta}{\cos\theta}$, then $\sin\theta\cos\theta=\tan\theta\cos^2\theta>0$.\hfill(I)
+
+It follows that $1+2\sin\theta\cos\theta>1$.\hfill(II)
+
+Therefore $\sin^2\theta+2\sin\theta\cos\theta+\cos^2\theta>1$,\hfill(III)
+
+which factorises to give $(\sin\theta+\cos\theta)^2>1$.\hfill(IV)
+
+Therefore $\sin\theta+\cos\theta>1$.\hfill(V)
+
+Which one of the following is the case?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The proof is correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The proof is incorrect, and the first error occurs in line (I).
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The proof is incorrect, and the first error occurs in line (II).
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}The proof is incorrect, and the first error occurs in line (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}The proof is incorrect, and the first error occurs in line (IV).
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}The proof is incorrect, and the first error occurs in line (V).
+
+Correct version: if $\tan\theta>0$ then $\sin\theta+\cos\theta>1$ or $\sin\theta+\cos\theta<-1$.
+
+Counterexample: $\sin\theta=-\frac{\sqrt2}2,\quad\cos\theta=-\frac{\sqrt2}2,\quad\tan\theta=1>0$.
+\newpage
+% Source p. 20
+\question
+The Fundamental Theorem of Calculus (FTC) tells us that for any polynomial $f$:
+\[\frac d{dx}\left(\int_0^x f(t)\dd t\right)=f(x)\]
+A student calculates $\frac d{dx}\left(\int_x^{2x}t^2\dd t\right)$ as follows:
+\[
+  \begin{aligned}
+    \text{(I)}\quad&\int_x^{2x}t^2\dd t=\int_0^{2x}t^2\dd t-\int_0^x t^2\dd t\\
+    \text{(II)}\quad&\text{By FTC, }\frac d{dx}\left(\int_0^x t^2\dd t\right)=x^2\\
+    \text{\ans{III}}\quad&\text{By FTC, }\frac d{dx}\left(\int_0^{\note{2x}}t^2\dd t\right)=(2x)^2=4x^2\\
+    \text{(IV)}\quad&\text{So }\frac d{dx}\left(\int_x^{2x}t^2\dd t\right)=4x^2-x^2\\
+    \text{(V)}\quad&\text{giving }\frac d{dx}\left(\int_x^{2x}t^2\dd t\right)=3x^2
+  \end{aligned}
+\]
+Which of the following best describes the student's calculation?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The calculation is completely correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}The calculation is incorrect, and the first error occurs on line (I).
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}The calculation is incorrect, and the first error occurs on line (II).
+\par\hangindent=2em\makebox[2em][l]{\ans{D}}The calculation is incorrect, and the first error occurs on line (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}The calculation is incorrect, and the first error occurs on line (IV).
+\par\hangindent=2em\makebox[2em][l]{\textbf{F}}The calculation is incorrect, and the first error occurs on line (V).
+
+Limits $t:0\to2x,\ t=2u,\ dt=2\,du,\ u:0\to x$.
+\[\int_0^{2x}t^2\dd t=\int_0^x4u^2\cdot2\dd u\]
+\newpage
+% Source p. 21
+\question
+Consider the following attempt to solve the equation $4x\sqrt{2x-1}=10x-5$:
+\[
+  \begin{aligned}
+    4x\sqrt{2x-1}&=10x-5\\
+    &\downarrow\quad\text{(I)}\\
+    4x\sqrt{2x-1}&=5(2x-1)\\
+    &\downarrow\quad\text{(II)}\\
+    16x^2(2x-1)&=25(2x-1)^2\\
+    &\downarrow\quad\text{(III)}\\
+    16x^2&=25(2x-1)\\
+    &\downarrow\quad\text{(IV)}\\
+    16x^2-50x+25&=0\\
+    &\downarrow\quad\text{(V)}\\
+    (8x-5)(2x-5)&=0\\
+    &\downarrow\quad\text{(VI)}
+  \end{aligned}
+\]
+The solutions of the original equation are $x=\frac58$ and $x=\frac52$.
+
+Which one of the following is true?
+\par\hangindent=2em\makebox[2em][l]{\textbf{A}}The solution is correct.
+\par\hangindent=2em\makebox[2em][l]{\textbf{B}}Only one of $x=\frac58$ and $x=\frac52$ is correct and the error arises as a result of step (II).
+\par\hangindent=2em\makebox[2em][l]{\textbf{C}}Only one of $x=\frac58$ and $x=\frac52$ is correct and the error arises as a result of step (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{D}}Only one of $x=\frac58$ and $x=\frac52$ is correct and the error arises as a result of step (IV).
+\par\hangindent=2em\makebox[2em][l]{\textbf{E}}There is another value of $x$ that satisfies the original equation and the error arises as a result of step (II).
+\par\hangindent=2em\makebox[2em][l]{\ans{F}}There is another value of $x$ that satisfies the original equation and the error arises as a result of step (III).
+\par\hangindent=2em\makebox[2em][l]{\textbf{G}}There is another value of $x$ that satisfies the original equation and the error arises as a result of step (IV).
+
+Squaring can introduce extra solutions. $x=\tfrac12$. Both listed solutions are correct $\Rightarrow$ a solution has been missed.
+\[\sqrt x=x-6\Rightarrow x=(x-6)^2\iff x=4,\ 9\]
+\end{document}
