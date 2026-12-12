@@ -1,6 +1,6 @@
-# tmua.github.io
+# TMUA Study Notes
 
-This is a static site for the Test of Mathematics for University Admission (TMUA). The current homepage is a placeholder in `index.html`.
+This independent study site helps students prepare for the Test of Mathematics for University Admission (TMUA). Select **Browse notes** on the homepage to preview and download mathematics and logic PDFs in English, Chinese or the original edition.
 
 ## Local preview
 
@@ -11,6 +11,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Visit [the local preview](http://127.0.0.1:8000/) and press Ctrl+C in the terminal to stop the server. There is no build step or package installation.
+
+## GitHub Pages
+
+Use the root of `main` as the GitHub Pages publishing source. The site uses relative paths for the `/tmua/` project URL. The default Pages build reads `_config.yml` to exclude the LaTeX sources, build script and contributor documentation. Commit updated PDFs in `notes/compiled/` alongside site changes.
 
 ## Rebuilding the notes
 

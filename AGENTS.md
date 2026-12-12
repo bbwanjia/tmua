@@ -7,7 +7,7 @@ This site helps students prepare for the Test of Mathematics for University Admi
 - These instructions apply to this repository and its subdirectories. In the Cartel workspace, “tmua”, “./tmua” and “tmua github io” refer to `Test of Mathematics for University Admission/tmua/`. This directory is the Git root for `bbwanjia/tmua`.
 - If starting in Cartel, run `cd "Test of Mathematics for University Admission/tmua"`. Run the commands below from the repository root. Check `git status --short --branch` and read `README.md` and the files relevant to the task. Check for more specific instructions in any subdirectory you edit.
 - Keep changes within this repository unless the user specifies a wider scope. Preserve existing edits and untracked work. Keep unrelated formatting and files out of the change.
-- The current site is static HTML with a placeholder homepage in `index.html`. The HTML site needs no build step or package installation. The notes have a separate local PDF build. Check the current tree before choosing an implementation.
+- The static homepage in `index.html` briefly introduces the study resources. Keep the GitHub repository link and licence information visible on the homepage. The HTML site needs no local build step or package installation. The notes have a separate local PDF build.
 
 ## Finding and checking study material
 
@@ -40,7 +40,7 @@ Use the following workflow for new notes and revisions.
 3. Embed the PDF on the note's HTML page and provide a visible **Download PDF** link outside the viewer. Point both to the same file using a relative URL. The download must remain accessible even when the browser cannot display the embedded PDF.
 4. Test the preview and download on desktop and mobile. Verify that both open the intended revision and that the URL works under the GitHub Pages project path.
 
-The compiled PDF is the reading and distribution format for these notes. Do not render the full LaTeX source in the browser or add a GitHub Pages compilation step.
+The homepage note browser uses `site.js` to open the selected edition in a PDF viewer. Keep its topic list and paths in sync with the compiled files. The GitHub Pages configuration in `_config.yml` excludes the local sources and build script. Do not render the full LaTeX source in the browser or compile PDFs on GitHub Pages.
 
 ## Implementing the site
 

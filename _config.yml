@@ -1,0 +1,6 @@
+# Only the compiled notes belong on the GitHub Pages site.
+exclude:
+  - AGENTS.md
+  - README.md
+  - notes/typeset
+  - notes/compile.sh
