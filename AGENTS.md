@@ -1,4 +1,4 @@
-# TMUA GitHub Pages contributor guide
+# GitHub Pages contributor guide
 
 ## Scope and starting point
 
@@ -27,7 +27,7 @@ On the Cartel machine, the parent folder contains optional reference material. A
 - Treat local teaching materials as references. Prefer public source links for third-party resources. Check permission before republishing source files or extracts. Keep private notes, student information and machine-specific paths out of the published site.
 - Unless otherwise stated, original work in this repository is licensed under [CC BY-NC-SA 4.0](LICENSE). Identify third-party material separately and preserve its attribution and licence notices.
 
-## Publishing TMUA notes
+## Preparing notes for publication
 
 Keep `notes/typeset/`, `notes/compiled/` and the executable `notes/compile.sh` together. The script resolves paths relative to itself. Each PDF mirrors its source path and basename, for example `notes/typeset/en/mt1-e.tex` produces `notes/compiled/en/mt1-e.pdf`.
 
@@ -40,10 +40,11 @@ Use the following workflow for new notes and revisions.
 3. Embed the PDF on the note's HTML page and provide a visible **Download PDF** link outside the viewer. Point both to the same file using a relative URL. The download must remain accessible even when the browser cannot display the embedded PDF.
 4. Test the preview and download on desktop and mobile. Verify that both open the intended revision and that the URL works under the GitHub Pages project path.
 
-The homepage note browser uses `site.js` to open the selected edition in a PDF viewer. Keep its topic list and paths in sync with the compiled files. The GitHub Pages configuration in `_config.yml` excludes the local sources and build script. Do not render the full LaTeX source in the browser or compile PDFs on GitHub Pages.
+Keep the notes separate from the homepage until they are ready for inclusion. Do not add a notes button or modal browser. The GitHub Pages configuration in `_config.yml` excludes the local sources and build script. Do not render the full LaTeX source in the browser or compile PDFs on GitHub Pages.
 
 ## Implementing the site
 
+- Use a formal, Markdown-style book layout with a white background, modest type sizes, a single reading column and ordinary text links. Avoid theme switches, decorative plots and TMUA branding in headings or browser titles.
 - Keep `index.html` at the root. Use static HTML, CSS and JavaScript as needed. Reuse existing styles and components. Add tooling only when the task warrants it.
 - Use four spaces for HTML indentation, lowercase tags and attribute names, double-quoted attributes and descriptive lowercase filenames such as `practice-questions.html`. Preserve the document language, UTF-8 declaration and viewport metadata.
 - Use relative URLs for internal links, assets and downloads. A GitHub Pages project may be served under `/tmua/`. A leading slash points to the host root. Match filename case exactly and ensure every local target is part of the site.

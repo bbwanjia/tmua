@@ -1,6 +1,6 @@
-# TMUA Study Notes
+# Mathematics and Logic
 
-This independent study site helps students prepare for the Test of Mathematics for University Admission (TMUA). Select **Browse notes** on the homepage to preview and download mathematics and logic PDFs in English, Chinese or the original edition.
+This independent guide is for students preparing for the Test of Mathematics for University Admission. The homepage introduces the subject, links to the GitHub repository and explains how to report corrections. The notes are kept separately for later inclusion.
 
 ## Local preview
 
