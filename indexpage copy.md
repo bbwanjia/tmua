@@ -1,0 +1,1 @@
+Welcome! Below are TMUA study notes I wrote that might be helpful. There are 8 notes in total: Math 1–5 covering Paper 1, Logic 1–3 covering Paper 2. 

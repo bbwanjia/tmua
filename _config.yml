@@ -1,6 +1,8 @@
-# Only the compiled notes belong on the GitHub Pages site.
+# Publish the PDFs, TeX sources and ZIPs, but keep build tools and drafts local.
 exclude:
   - AGENTS.md
   - README.md
-  - notes/typeset
+  - indexpage.md
+  - "indexpage copy.md"
   - notes/compile.sh
+  - notes/package.py

@@ -1,76 +1,201 @@
+:root {
+    --paper: #f8f4e9;
+    --text: #34312b;
+    --heading: #24221f;
+    --muted: #5b5851;
+    --rule: #d9d2c3;
+    --link: #225881;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --paper: #292a2c;
+    --text: #e4dfd5;
+    --heading: #f5efe4;
+    --muted: #c3beb4;
+    --rule: #515152;
+    --link: #a2c9e9;
+}
+
 body {
     max-width: 42rem;
     margin: 0 auto;
     padding: 0 1.5rem 3rem;
-    background: #fff;
-    color: #25282b;
-    font: 1rem/1.7 Georgia, "Times New Roman", serif;
+    background: var(--paper);
+    color: var(--text);
+    font: 1.125rem/1.7 Georgia, "Times New Roman", serif;
 }
 
 header, footer {
-    color: #505965;
-    font: 0.875rem/1.6 system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+header, .tools, .tools a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 header {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    border-bottom: 1px solid #d8dde3;
+    border-bottom: 1px solid var(--rule);
     padding: 1.75rem 0 1rem;
 }
 
-header span {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    color: #283644;
-    font: italic 1.0625rem/1.4 Georgia, "Times New Roman", serif;
+main {
+    margin-top: 2rem;
 }
 
-h1, h2 {
-    color: #191d23;
-    line-height: 1.25;
+.tools a {
+    gap: 0.3rem;
+}
+
+.tools svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#theme {
+    border: 0;
+    margin: 0 -0.625rem 0 0;
+    padding: 0.625rem;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+#theme:hover {
+    color: var(--link);
+}
+
+.sun, .dark .moon {
+    display: none;
+}
+
+.dark .sun {
+    display: inline;
+}
+
+h1, h2, h3 {
+    color: var(--heading);
+    font-weight: 600;
+    line-height: 1.4;
     letter-spacing: -0.02em;
 }
 
 h1 {
-    margin: 2.5rem 0 1.25rem;
-    font-size: 2rem;
+    margin: 0;
+    font-size: 1.1875rem;
+    text-wrap: balance;
 }
 
 h2 {
     margin: 2rem 0 0.75rem;
-    font-size: 1.375rem;
+    font-size: 1.5rem;
+    scroll-margin-top: 1.5rem;
 }
 
-p, ol {
+h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.125rem;
+}
+
+h2 + h3 {
+    margin-top: 0;
+}
+
+p {
     margin: 0 0 1rem;
     text-wrap: pretty;
 }
 
-ol {
-    padding-left: 1.5rem;
+ul {
+    margin: 0 0 1rem;
+    padding-left: 1.3em;
 }
 
-li {
-    margin-bottom: 0.625rem;
-    padding-left: 0.25rem;
+li + li {
+    margin-top: 0.375rem;
+}
+
+.latex {
+    height: 0.94em;
+    vertical-align: -0.22em;
+}
+
+.dark .latex {
+    filter: invert(95%);
+}
+
+table {
+    width: 100%;
+    margin: 1.25rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+th, td {
+    padding: 0 0.25rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+thead th {
+    padding-block: 0.5rem;
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+
+thead tr:first-child th:first-child, tbody th {
+    text-align: left;
+    padding-left: 0.5rem;
+}
+
+.notes colgroup + colgroup {
+    border-left: 1px solid var(--rule);
+}
+
+.notes abbr {
+    display: none;
+    text-decoration: none;
+}
+
+td a {
+    display: block;
+    padding: 0.65rem 0;
+}
+
+td a:focus-visible {
+    outline-offset: -2px;
+}
+
+td a::after {
+    content: " ↗";
+    font: 0.85em system-ui, sans-serif;
+}
+
+td a[download]::after {
+    content: " ↓";
 }
 
 a {
-    color: #225b92;
+    color: var(--link);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.18em;
 }
 
 a:hover {
-    color: #123d66;
+    color: var(--heading);
     text-decoration-thickness: 2px;
 }
 
-a:focus-visible {
+:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
 }
@@ -78,11 +203,38 @@ a:focus-visible {
 footer {
     margin-top: 2.75rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #d8dde3;
+    border-top: 1px solid var(--rule);
 }
 
 footer a {
     white-space: nowrap;
+}
+
+@media (max-width: 38rem) {
+    .notes thead span, .notes td a::after {
+        display: none;
+    }
+
+    .notes abbr {
+        display: inline;
+    }
+
+    th, td {
+        padding-inline: 0.1rem;
+    }
+
+    table {
+        font-size: clamp(0.8125rem, 3.8vw, 1rem);
+    }
+
+    .notes tbody th {
+        white-space: nowrap;
+        padding-inline: 0 0.25rem;
+    }
+
+    td a {
+        padding-block: 0.8rem;
+    }
 }
 
 @media (max-width: 30rem) {
@@ -94,12 +246,15 @@ footer a {
         padding-top: 1rem;
     }
 
-    header span {
-        font-size: 0.9375rem;
+    h1 {
+        font-size: 1.0625rem;
     }
 
-    h1 {
-        margin-top: 1.75rem;
-        font-size: 1.75rem;
+    .tools {
+        gap: 0.5rem;
+    }
+
+    main {
+        margin-top: 1.5rem;
     }
 }

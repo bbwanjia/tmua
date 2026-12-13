@@ -7,7 +7,7 @@ This site helps students prepare for the Test of Mathematics for University Admi
 - These instructions apply to this repository and its subdirectories. In the Cartel workspace, “tmua”, “./tmua” and “tmua github io” refer to `Test of Mathematics for University Admission/tmua/`. This directory is the Git root for `bbwanjia/tmua`.
 - If starting in Cartel, run `cd "Test of Mathematics for University Admission/tmua"`. Run the commands below from the repository root. Check `git status --short --branch` and read `README.md` and the files relevant to the task. Check for more specific instructions in any subdirectory you edit.
 - Keep changes within this repository unless the user specifies a wider scope. Preserve existing edits and untracked work. Keep unrelated formatting and files out of the change.
-- The static homepage in `index.html` briefly introduces the study resources. Keep the GitHub repository link and licence information visible on the homepage. The HTML site needs no local build step or package installation. The notes have a separate local PDF build.
+- Keep the GitHub repository link and licence information visible on the static homepage in `index.html`. Begin with the author's opening paragraph without an Introduction heading. The author's local draft `indexpage.md` is ignored by Git. Keep the published content in `index.html` self-contained. The site needs no local build step or package installation. The notes have a separate local PDF build.
 
 ## Finding and checking study material
 
@@ -36,15 +36,16 @@ Use `mt1`–`mt5` for Maths and `lo1`–`lo3` for Logic. The original, English a
 Use the following workflow for new notes and revisions.
 
 1. Run `./notes/compile.sh` from the repository root to compile all editions locally with XeLaTeX. Check for zero failures because a failed build can leave a previous PDF in place. Check the finished PDF for missing characters, broken equations, clipped TikZ diagrams and incorrect page breaks.
-2. Use the finished PDFs in `notes/compiled/` for publication. Exclude `notes/typeset/`, `notes/compile.sh` and intermediate build files from the published site. Reuse the existing PDF path when updating a note so shared links keep working.
-3. Embed the PDF on the note's HTML page and provide a visible **Download PDF** link outside the viewer. Point both to the same file using a relative URL. The download must remain accessible even when the browser cannot display the embedded PDF.
-4. Test the preview and download on desktop and mobile. Verify that both open the intended revision and that the URL works under the GitHub Pages project path.
+2. Publish the PDFs in `notes/compiled/` and the matching LaTeX files in `notes/typeset/`. Keep existing URLs stable. Exclude build scripts, intermediate files and private drafts from the site.
+3. Run `python3 notes/package.py` to refresh the six ZIPs in `notes/archives/`. Each archive contains all eight files in one edition and format. Check its contents against the current individual files and commit updated archives with the notes.
+4. Verify the links, PDF previews and downloads at desktop and mobile widths under the GitHub Pages project path.
 
-Keep the notes separate from the homepage until they are ready for inclusion. Do not add a notes button or modal browser. The GitHub Pages configuration in `_config.yml` excludes the local sources and build script. Do not render the full LaTeX source in the browser or compile PDFs on GitHub Pages.
+Use two static tables on the homepage. In the first, put the note name in column 1, direct PDF links in columns 2–4 and downloadable `.tex` links in columns 5–7. Each group follows the order Original, English, Chinese. In the second, use the same edition order with one row for PDF ZIPs and one for LaTeX ZIPs. Use `latex.svg` for the typeset LaTeX wordmark. Keep links relative and use the HTML `download` attribute for sources and archives. Do not compile PDFs on GitHub Pages.
 
 ## Implementing the site
 
-- Use a formal, Markdown-style book layout with a white background, modest type sizes, a single reading column and ordinary text links. Avoid theme switches, decorative plots and TMUA branding in headings or browser titles.
+- Use a formal, Markdown-style book layout with modest type sizes, a single reading column and ordinary text links. Use a warm beige background by default and offer a soft charcoal dark mode. Avoid decorative plots.
+- Use serif type throughout, with 1.125rem body text and 1.5rem section headings. Set the upright top-left heading to “Test of Mathematics for University Admission” followed by a line break and “TMUA Study Page”. Use “TMUA Study Page” as the homepage tab title. Omit the book icon and keep the external-link arrow to the left of GitHub.
 - Keep `index.html` at the root. Use static HTML, CSS and JavaScript as needed. Reuse existing styles and components. Add tooling only when the task warrants it.
 - Use four spaces for HTML indentation, lowercase tags and attribute names, double-quoted attributes and descriptive lowercase filenames such as `practice-questions.html`. Preserve the document language, UTF-8 declaration and viewport metadata.
 - Use relative URLs for internal links, assets and downloads. A GitHub Pages project may be served under `/tmua/`. A leading slash points to the host root. Match filename case exactly and ensure every local target is part of the site.

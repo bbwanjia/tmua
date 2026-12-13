@@ -1,6 +1,6 @@
-# Mathematics and Logic
+# TMUA Study Page
 
-This independent guide is for students preparing for the Test of Mathematics for University Admission. The homepage introduces the subject, links to the GitHub repository and explains how to report corrections. The notes are kept separately for later inclusion.
+This independent guide contains five mathematics notes and three logic notes for the Test of Mathematics for University Admission. The homepage links to individual PDFs and LaTeX sources in the original, English and Chinese editions. Each edition is also available as a ZIP of all eight PDFs or all eight source files.
 
 ## Local preview
 
@@ -14,11 +14,13 @@ Visit [the local preview](http://127.0.0.1:8000/) and press Ctrl+C in the termin
 
 ## GitHub Pages
 
-Use the root of `main` as the GitHub Pages publishing source. The site uses relative paths for the `/tmua/` project URL. The default Pages build reads `_config.yml` to exclude the LaTeX sources, build script and contributor documentation. Commit updated PDFs in `notes/compiled/` alongside site changes.
+Use the root of `main` as the GitHub Pages publishing source. The site uses relative paths for the `/tmua/` project URL. The default Pages build reads `_config.yml` to exclude local scripts, drafts and contributor documentation. The homepage and its links work without JavaScript.
 
 ## Rebuilding the notes
 
 With XeLaTeX installed, run `./notes/compile.sh` from the repository root. Each source in `notes/typeset/` produces a PDF with the same relative path and basename in `notes/compiled/`. This step is only needed when rebuilding the PDFs.
+
+After updating any notes, check that compilation succeeded and run `python3 notes/package.py` to rebuild all six downloads in `notes/archives/`. Commit the updated sources, PDFs and ZIPs together.
 
 ## Contributing
 

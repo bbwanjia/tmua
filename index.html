@@ -3,34 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction · Mathematics and Logic</title>
+    <title>TMUA Study Page</title>
     <meta name="description" content="An independent study guide to mathematics and logic for students preparing for the Test of Mathematics for University Admission.">
-    <link rel="icon" href="book.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script>
+        const root = document.documentElement;
+        try {
+            root.classList.toggle("dark", localStorage.getItem("theme") === "dark");
+        } catch {
+            // Keep the beige default when browser storage is unavailable.
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const toggle = document.getElementById("theme");
+            toggle.setAttribute("aria-pressed", root.classList.contains("dark"));
+            toggle.hidden = false;
+            toggle.addEventListener("click", () => {
+                const dark = root.classList.toggle("dark");
+                toggle.setAttribute("aria-pressed", dark);
+                try {
+                    localStorage.setItem("theme", dark ? "dark" : "light");
+                } catch {
+                    // The selected theme still works for this page.
+                }
+            });
+        });
+    </script>
 </head>
 <body>
     <header>
-        <span>
-            <img src="book.svg" alt="" width="22" height="22">
-            Mathematics and Logic
-        </span>
-        <a href="https://github.com/bbwanjia/tmua">GitHub</a>
+        <h1>Test of Mathematics for University Admission<br>TMUA Study Page</h1>
+        <div class="tools">
+            <a href="https://github.com/bbwanjia/tmua">
+                <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M3 13 13 3M4 3h9v9"/>
+                </svg>
+                GitHub
+            </a>
+            <button id="theme" aria-label="Dark mode" aria-pressed="false" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/>
+                    <g class="sun">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+                    </g>
+                </svg>
+            </button>
+        </div>
     </header>
 
     <main>
-        <h1>Introduction</h1>
-        <p>This independent study guide is for students preparing for the <em>Test of Mathematics for University Admission</em>.</p>
-
-        <p>One question common to both mathematics and logic is whether a step can be reversed. For example, <var>x</var>&nbsp;=&nbsp;3 implies <var>x</var>²&nbsp;=&nbsp;9, but the converse fails because −3 also satisfies the second equation.</p>
+        <p>Welcome! I hope you find these <a href="#notes">TMUA study notes</a> helpful. There are eight in total. Math 1–5 cover Paper 1 and Logic 1–3 cover Paper 2.</p>
+        <p>I spent about two hours writing each note by hand, then used AI to typeset them. Any mistakes are entirely my own.</p>
 
         <h2>Scope</h2>
-        <ol>
-            <li><strong>Mathematics.</strong> Algebra, functions and graphs, sequences and series, geometry, trigonometry and calculus.</li>
-            <li><strong>Logic.</strong> Implication, quantifiers, methods of proof and counterexamples.</li>
-        </ol>
+        <h3>Paper 1 · Applications of Mathematical Knowledge</h3>
+        <ul>
+            <li><strong>Math 1.</strong> Algebra, quadratics, cubics, the factor and remainder theorems, and polynomials.</li>
+            <li><strong>Math 2.</strong> Exponential and logarithmic functions and their properties, triangle geometry, and trigonometric functions and their properties.</li>
+            <li><strong>Math 3.</strong> Sequences and series, the binomial theorem, plane geometry, coordinate geometry and parabolas.</li>
+            <li><strong>Math 4.</strong> Graphs of functions, symmetry, the number of roots and intersections, transformations, absolute value and solving inequalities using coordinate geometry.</li>
+            <li><strong>Math 5.</strong> Differentiation, stationary points, local maxima and minima, applications of differentiation, integration, the fundamental theorem of calculus, differential equations, areas and the trapezium rule.</li>
+        </ul>
+
+        <h3>Paper 2 · Mathematical Reasoning</h3>
+        <ul>
+            <li><strong>Logic 1.</strong> Logical operators, implication, the converse, inverse and contrapositive, quantifiers and negation.</li>
+            <li><strong>Logic 2.</strong> Proof by contradiction, ordering the steps of a proof, counterexamples and spotting errors in arguments.</li>
+            <li><strong>Logic 3.</strong> Applying logic to mathematical problems, reading graphs, comparing values and finding patterns.</li>
+        </ul>
+
+        <h2 id="notes">Notes</h2>
+        <p>Each note comes in three versions. The <strong>original</strong> follows my handwritten notes, mostly in English with some explanations in Chinese. The <strong>English</strong> version translates those explanations into English. In the <strong>Chinese</strong> version, most explanations are in Chinese, while the questions and mathematical terminology remain in English.</p>
+
+        <table class="notes" aria-label="Individual notes by format and edition">
+            <colgroup span="1"></colgroup>
+            <colgroup span="3"></colgroup>
+            <colgroup span="3"></colgroup>
+            <thead>
+                <tr>
+                    <th scope="col" rowspan="2">Note</th>
+                    <th scope="colgroup" colspan="3">Open PDF</th>
+                    <th scope="colgroup" colspan="3">Download <img class="latex" src="latex.svg" alt="LaTeX"></th>
+                </tr>
+                <tr>
+                    <th scope="col" aria-label="Original"><span>Original</span><abbr title="Original">Orig.</abbr></th>
+                    <th scope="col" aria-label="English"><span>English</span><abbr title="English">EN</abbr></th>
+                    <th scope="col" aria-label="Chinese"><span>Chinese</span><abbr title="Chinese">中文</abbr></th>
+                    <th scope="col" aria-label="Original"><span>Original</span><abbr title="Original">Orig.</abbr></th>
+                    <th scope="col" aria-label="English"><span>English</span><abbr title="English">EN</abbr></th>
+                    <th scope="col" aria-label="Chinese"><span>Chinese</span><abbr title="Chinese">中文</abbr></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">Math 1</th>
+                    <td><a href="notes/compiled/or/mt1-o.pdf" target="_blank" rel="noopener" aria-label="Open Math 1, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/mt1-e.pdf" target="_blank" rel="noopener" aria-label="Open Math 1, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/mt1-c.pdf" target="_blank" rel="noopener" aria-label="Open Math 1, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/mt1-o.tex" download aria-label="Download Math 1, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/mt1-e.tex" download aria-label="Download Math 1, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/mt1-c.tex" download aria-label="Download Math 1, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Math 2</th>
+                    <td><a href="notes/compiled/or/mt2-o.pdf" target="_blank" rel="noopener" aria-label="Open Math 2, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/mt2-e.pdf" target="_blank" rel="noopener" aria-label="Open Math 2, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/mt2-c.pdf" target="_blank" rel="noopener" aria-label="Open Math 2, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/mt2-o.tex" download aria-label="Download Math 2, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/mt2-e.tex" download aria-label="Download Math 2, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/mt2-c.tex" download aria-label="Download Math 2, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Math 3</th>
+                    <td><a href="notes/compiled/or/mt3-o.pdf" target="_blank" rel="noopener" aria-label="Open Math 3, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/mt3-e.pdf" target="_blank" rel="noopener" aria-label="Open Math 3, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/mt3-c.pdf" target="_blank" rel="noopener" aria-label="Open Math 3, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/mt3-o.tex" download aria-label="Download Math 3, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/mt3-e.tex" download aria-label="Download Math 3, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/mt3-c.tex" download aria-label="Download Math 3, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Math 4</th>
+                    <td><a href="notes/compiled/or/mt4-o.pdf" target="_blank" rel="noopener" aria-label="Open Math 4, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/mt4-e.pdf" target="_blank" rel="noopener" aria-label="Open Math 4, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/mt4-c.pdf" target="_blank" rel="noopener" aria-label="Open Math 4, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/mt4-o.tex" download aria-label="Download Math 4, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/mt4-e.tex" download aria-label="Download Math 4, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/mt4-c.tex" download aria-label="Download Math 4, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Math 5</th>
+                    <td><a href="notes/compiled/or/mt5-o.pdf" target="_blank" rel="noopener" aria-label="Open Math 5, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/mt5-e.pdf" target="_blank" rel="noopener" aria-label="Open Math 5, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/mt5-c.pdf" target="_blank" rel="noopener" aria-label="Open Math 5, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/mt5-o.tex" download aria-label="Download Math 5, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/mt5-e.tex" download aria-label="Download Math 5, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/mt5-c.tex" download aria-label="Download Math 5, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Logic 1</th>
+                    <td><a href="notes/compiled/or/lo1-o.pdf" target="_blank" rel="noopener" aria-label="Open Logic 1, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/lo1-e.pdf" target="_blank" rel="noopener" aria-label="Open Logic 1, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/lo1-c.pdf" target="_blank" rel="noopener" aria-label="Open Logic 1, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/lo1-o.tex" download aria-label="Download Logic 1, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/lo1-e.tex" download aria-label="Download Logic 1, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/lo1-c.tex" download aria-label="Download Logic 1, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Logic 2</th>
+                    <td><a href="notes/compiled/or/lo2-o.pdf" target="_blank" rel="noopener" aria-label="Open Logic 2, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/lo2-e.pdf" target="_blank" rel="noopener" aria-label="Open Logic 2, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/lo2-c.pdf" target="_blank" rel="noopener" aria-label="Open Logic 2, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/lo2-o.tex" download aria-label="Download Logic 2, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/lo2-e.tex" download aria-label="Download Logic 2, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/lo2-c.tex" download aria-label="Download Logic 2, Chinese LaTeX source">.tex</a></td>
+                </tr>
+                <tr>
+                    <th scope="row">Logic 3</th>
+                    <td><a href="notes/compiled/or/lo3-o.pdf" target="_blank" rel="noopener" aria-label="Open Logic 3, Original PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/en/lo3-e.pdf" target="_blank" rel="noopener" aria-label="Open Logic 3, English PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/compiled/cn/lo3-c.pdf" target="_blank" rel="noopener" aria-label="Open Logic 3, Chinese PDF in a new tab">PDF</a></td>
+                    <td><a href="notes/typeset/or/lo3-o.tex" download aria-label="Download Logic 3, Original LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/en/lo3-e.tex" download aria-label="Download Logic 3, English LaTeX source">.tex</a></td>
+                    <td><a href="notes/typeset/cn/lo3-c.tex" download aria-label="Download Logic 3, Chinese LaTeX source">.tex</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Download all eight notes</h3>
+        <p>Each ZIP contains all eight notes in one version and format.</p>
+        <table class="archives" aria-label="Complete sets of notes as ZIP downloads">
+            <thead>
+                <tr>
+                    <th scope="col">Format</th>
+                    <th scope="col">Original</th>
+                    <th scope="col">English</th>
+                    <th scope="col">Chinese</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">PDF</th>
+                    <td><a href="notes/archives/tmua-original-pdf.zip" download aria-label="Download all eight notes, Original PDF ZIP">ZIP</a></td>
+                    <td><a href="notes/archives/tmua-english-pdf.zip" download aria-label="Download all eight notes, English PDF ZIP">ZIP</a></td>
+                    <td><a href="notes/archives/tmua-chinese-pdf.zip" download aria-label="Download all eight notes, Chinese PDF ZIP">ZIP</a></td>
+                </tr>
+                <tr>
+                    <th scope="row"><img class="latex" src="latex.svg" alt="LaTeX"></th>
+                    <td><a href="notes/archives/tmua-original-tex.zip" download aria-label="Download all eight notes, Original LaTeX ZIP">ZIP</a></td>
+                    <td><a href="notes/archives/tmua-english-tex.zip" download aria-label="Download all eight notes, English LaTeX ZIP">ZIP</a></td>
+                    <td><a href="notes/archives/tmua-chinese-tex.zip" download aria-label="Download all eight notes, Chinese LaTeX ZIP">ZIP</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>You can also find the PDFs and <img class="latex" src="latex.svg" alt="LaTeX"> sources <a href="https://github.com/bbwanjia/tmua/tree/main/notes">on GitHub</a>.</p>
 
         <h2>Corrections</h2>
         <p>If you find an error, please <a href="https://github.com/bbwanjia/tmua/issues">open an issue on GitHub</a>. Include the section heading and the line or equation in question.</p>
+
+        <h2>External Resources</h2>
+        <p>Check the <a href="https://esat-tmua.ac.uk/about-the-tests/tmua-test/">official TMUA website</a> for exam information, past papers and specifications.</p>
     </main>
 
     <footer>

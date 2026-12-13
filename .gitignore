@@ -8,3 +8,6 @@
 
 # Temporary XeLaTeX build directories
 /notes/compiled/.build.*/
+
+# human written index page texts
+indexpage.md
